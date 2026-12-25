@@ -33,6 +33,8 @@ def frame(pre,r,m,c,a,b=None):
  s=''
  if b:
   s=f'<defs><linearGradient id="{pre}g"><stop stop-color="{c}"/><stop offset=".54" stop-color="#202342"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>'
+ if b:
+  s+=f'<rect id="{pre}hint-stretch-borders" width="1" height="1" x="165" y="2"/>'
  mid=f'url(#{pre}g)' if b else c
  def shape(name,d,col):
   return f'<path id="{pre}{name}" fill="{col}" fill-opacity="{a}" d="{d}"/>'
