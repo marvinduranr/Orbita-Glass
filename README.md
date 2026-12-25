@@ -2,7 +2,7 @@
 
 A dark Plasma desktop style by MarvinNation, developed on Bazzite with KDE Plasma 6. The first prototype brings midnight blue, mint and lavender to the panel and native Kickoff launcher.
 
-## Try Glass Dark 0.1
+## Try Glass Dark 0.2
 
 Install Nordic-darker first for the same fallback artwork used during development. From the repository root, run these commands for a first installation.
 
@@ -25,3 +25,9 @@ The mockup below shows the intended direction. The prototype uses native Kickoff
 ## Development
 
 Run `python3 build.py` to regenerate the tracked theme files and validate the SVG structure. Review changes with `git diff` before committing.
+
+## Optional panel dividers (0.2)
+
+Install with `kpackagetool6 -t Plasma/Applet -i ./com.marvinnation.glassdivider` and add one Órbita Glass Divider on each side of the task manager. The widget also scales the native Kickoff avatar and launcher icon on this panel. This experimental feature depends on Plasma 6.8 internal QML items and may stop working after a Plasma update. Remove both dividers and restart Plasma to restore native sizing.
+
+The style uses 69% opacity for standard surfaces and 59% for translucent surfaces. KWin controls blur intensity globally. The theme does not change KWin settings on installation.

@@ -9,7 +9,7 @@ def write(name,s):
   ids=[x.get('id') for x in ET.fromstring(s).iter() if x.get('id')]
   assert len(ids)==len(set(ids))
  p.write_text(s)
-write('metadata.json',json.dumps({"KPlugin":{"Id":base.name,"Name":"Órbita Glass Dark","Description":"Midnight glass for Plasma panels and menus","Version":"0.1","Authors":[{"Name":"MarvinNation"}]},"X-Plasma-API":"5.0"},indent=2))
+write('metadata.json',json.dumps({"KPlugin":{"Id":base.name,"Name":"Órbita Glass Dark","Description":"Midnight glass for Plasma panels and menus","Version":"0.2","Authors":[{"Name":"MarvinNation"}]},"X-Plasma-API":"5.0"},indent=2))
 write('plasmarc','[Settings]\nFallbackTheme=Nordic-darker\n[AdaptiveTransparency]\nenabled=true\n[BlurBehindEffect]\nenabled=true\n[ContrastEffect]\nenabled=false\n')
 colors=''
 for k,b in dict(Window='27,32,57',Button='52,57,88',View='30,35,61',Selection='87,77,139',Tooltip='29,32,56',Header='33,39,67',Complementary='27,32,57').items():
@@ -51,7 +51,7 @@ def frame(pre,r,m,c,a,b=None):
  return s
 def svg(name,*parts):
  write(name+'.svg','<svg xmlns="http://www.w3.org/2000/svg" width="180" height="1600">'+''.join(f'<g transform="translate(0 {i*160})">{p}</g>' for i,p in enumerate(parts))+'</svg>')
-for folder,a in [('',.86),('translucent/',.78),('opaque/',1),('solid/',1)]:
+for folder,a in [('',.69),('translucent/',.59),('opaque/',1),('solid/',1)]:
  for panel in [True,False]:
   r,m=(16,6) if panel else (22,18)
   parts=[frame(p,r,m,'#173544' if panel else '#192939',a,'#362858') for p in (['','thick-'] if panel else [''])]
