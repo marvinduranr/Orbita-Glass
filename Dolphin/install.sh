@@ -4,6 +4,7 @@ cd -- "$(dirname -- "$0")"
 data=${XDG_DATA_HOME:-$HOME/.local/share}
 dir="$data/orbita-glass/dolphin"
 install -Dm644 glass.qss "$dir/glass.qss"
+install -Dm644 OrbitaGlass.colors "$dir/OrbitaGlass.colors"
 install -Dm644 opaque.qss "$dir/opaque.qss"
 ./build.sh
 install -Dm755 glass.so "$dir/bridge.new"

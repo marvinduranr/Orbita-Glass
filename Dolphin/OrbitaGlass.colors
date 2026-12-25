@@ -1,0 +1,22 @@
+[General]
+Name=Órbita Glass Dark
+
+[Colors:Header]
+BackgroundNormal=35,38,63
+ForegroundNormal=246,245,255
+DecorationFocus=193,174,255
+DecorationHover=119,220,211
+
+[Colors:Header][Inactive]
+BackgroundNormal=29,33,53
+ForegroundNormal=197,198,218
+
+[Colors:Window]
+BackgroundNormal=30,36,58
+ForegroundNormal=246,245,255
+
+[WM]
+activeBackground=35,38,63
+activeForeground=246,245,255
+inactiveBackground=29,33,53
+inactiveForeground=197,198,218
