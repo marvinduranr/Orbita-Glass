@@ -52,7 +52,7 @@ PlasmoidItem {
   function onChildrenChanged() { Qt.callLater(root.syncTasks) }
  }
  Component.onDestruction: {
-  for (let item of highlights) if (item) item.destroy()
+  for (let item of highlights) if (item && typeof item.destroy === "function") item.destroy()
  }
  function find(item, match, depth) {
   if (!item || depth < 0) return null
