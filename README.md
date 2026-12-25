@@ -41,3 +41,7 @@ For a smaller two-line clock, disable automatic font sizing in Digital Clock set
 ## KWin window decoration
 
 [Install Órbita Glass Dark for Aurorae](KWin/README.md) to match the Dolphin preview.
+
+## System Settings and global theme
+
+[System Settings](SystemSettings/README.md) and [the personal global theme](Global/README.md) include the optional KDE menu integration. Application Style remains a design concept.

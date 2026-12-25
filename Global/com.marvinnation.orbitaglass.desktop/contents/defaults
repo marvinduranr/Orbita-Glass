@@ -1,0 +1,9 @@
+[kdeglobals][Icons]
+Theme=Orbita-Libre-4.5
+
+[plasmarc][Theme]
+name=OrbitaGlassDark
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__OrbitaGlassDark

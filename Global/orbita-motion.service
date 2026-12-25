@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep blur stable while using Órbita Glass
+After=plasma-kwin_wayland.service plasma-plasmashell.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash %h/.local/share/orbita-glass/motion.sh
+
+[Install]
+WantedBy=graphical-session.target

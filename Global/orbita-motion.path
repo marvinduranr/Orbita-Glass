@@ -1,0 +1,10 @@
+[Unit]
+Description=Track Plasma style changes for Órbita Glass
+PartOf=graphical-session.target
+
+[Path]
+PathChanged=%h/.config/plasmarc
+PathChanged=%h/.config/kdedefaults/plasmarc
+
+[Install]
+WantedBy=graphical-session.target
