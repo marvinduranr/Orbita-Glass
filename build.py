@@ -70,7 +70,34 @@ for folder,a in [('',.69),('translucent/',.59),('opaque/',1),('solid/',1)]:
   r,m=(16,6) if panel else (22,18)
   parts=[frame(p,r,m,'#173544' if panel else '#192939',a,'#362858') for p in (['','thick-'] if panel else [''])]
   svg(folder+('widgets/panel-background' if panel else 'dialogs/background'),*parts,frame('mask-',r,m,'#000000',1))
-for name,states in [('viewitem',['normal','hover','selected','selected+hover','section']),('listitem',['normal','hover','pressed','section']),('tasks',['normal','hover','focus','attention','progress','minimized'])]:
- svg('widgets/'+name,*[frame(k+'-',9 if name=='tasks' else 11,4,{'attention':'#ffac83','focus':'#73dcd0','progress':'#90c8ff'}.get(k,'#c1acff'),dict(normal=0.001,section=.04,minimized=.04,hover=.17,focus=.23).get(k,.32)) for k in states])
+for name,states in [('viewitem',['normal','hover','selected','selected+hover','section']),('listitem',['normal','hover','pressed','section'])]:
+ svg('widgets/'+name,*[frame(k+'-',11,4,{'attention':'#ffac83','focus':'#73dcd0','progress':'#90c8ff'}.get(k,'#c1acff'),dict(normal=0.001,section=.04,minimized=.04,hover=.17,focus=.23).get(k,.32)) for k in states])
 
 svg('widgets/lineedit',frame('base-',11,7,'#292e4c',.88),frame('hover-',11,7,'#c1acff',.06),frame('focus-',11,7,'#c1acff',.09))
+
+# Stretch one marker across the middle tile, never repeat it.
+def task(state,color,opacity,length,alpha):
+ pre=state+'-'
+ tile=frame(pre,9,4,color,opacity)
+ if not length:
+  return tile
+ h=3 if state in ('focus','attention') else 2
+ marker=f'<rect x="{59-length/2}" y="{116-h}" width="{length}" height="{h}" rx="{h/2}" fill="{color}" fill-opacity="{alpha}"/>'
+ start=tile.index(f'id="{pre}bottom"')
+ end=tile.index('</g>',start)
+ return tile[:end]+marker+tile[end:]
+
+svg('widgets/tasks','<rect id="hint-stretch-borders" width="1" height="1"/>',
+    task('normal','#c4b5ff',.035,30,.9),
+    task('minimized','#c4b5ff',.01,18,.68),
+    task('focus','#78e6d6',.15,65,1),
+    task('attention','#ffb083',.19,65,1),
+    task('hover','#c4b5ff',.17,0,0),
+    task('progress','#90c8ff',.32,0,0))
+
+svg('widgets/scrollbar','<rect id="hint-scrollbar-size" width="10" height="10"/>',
+    frame('slider-',2,2,'#c6baff',.48),
+    frame('mouseover-slider-',3,3,'#d4c8ff',.88),
+    frame('sunken-slider-',3,3,'#78e6d6',1),
+    frame('background-vertical-',2,2,'#c6baff',.025),
+    frame('background-horizontal-',2,2,'#c6baff',.025))
