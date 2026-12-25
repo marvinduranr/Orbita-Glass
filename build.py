@@ -95,9 +95,22 @@ svg('widgets/tasks','<rect id="hint-stretch-borders" width="1" height="1"/>',
     task('hover','#c4b5ff',.17,0,0),
     task('progress','#90c8ff',.32,0,0))
 
+def thumb(prefix,color,alpha,pad):
+ # Keep transparent padding inside the SVG bounds for both orientations.
+ parts=[]
+ for row,y in enumerate(('top','','bottom')):
+  for col,x in enumerate(('left','','right')):
+   name=y+x or 'center'
+   a,b=col*4,row*4
+   parts.append(f'<g id="{prefix}{name}"><rect x="{a}" y="{b}" width="4" height="4" fill-opacity="0"/>'
+                f'<rect x="{a+(pad if col==0 else 0)}" y="{b+(pad if row==0 else 0)}" '
+                f'width="{4 if col==1 else 4-pad}" height="{4 if row==1 else 4-pad}" '
+                f'rx="{4-pad if col!=1 and row!=1 else 0}" fill="{color}" fill-opacity="{alpha}"/></g>')
+ return ''.join(parts)
+
 svg('widgets/scrollbar','<rect id="hint-scrollbar-size" width="10" height="10"/>',
-    frame('slider-',2,2,'#c6baff',.48),
-    frame('mouseover-slider-',3,3,'#d4c8ff',.88),
-    frame('sunken-slider-',3,3,'#78e6d6',1),
+    thumb('slider-','#c6baff',.42,3),
+    thumb('mouseover-slider-','#d4c8ff',.8,2),
+    thumb('sunken-slider-','#78e6d6',1,2),
     frame('background-vertical-',2,2,'#c6baff',.025),
     frame('background-horizontal-',2,2,'#c6baff',.025))
