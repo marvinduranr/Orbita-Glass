@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+gcc -Wall -O2 -fPIC -shared glass.c -o glass.so.new -Wl,-z,defs,-z,now -l:libQt6Widgets.so.6 -l:libQt6Gui.so.6 -l:libQt6Core.so.6 -l:libKF6WindowSystem.so.6
+mv glass.so.new glass.so

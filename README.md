@@ -33,3 +33,7 @@ Install with `kpackagetool6 -t Plasma/Applet -i ./com.marvinnation.glassdivider`
 The style uses 69% opacity for standard surfaces and 59% for translucent surfaces. KWin controls blur intensity globally. The theme does not change KWin settings on installation.
 
 For a smaller two-line clock, disable automatic font sizing in Digital Clock settings and choose 13 pt. This is a local preference.
+
+## Dolphin preview
+
+[Build and launch Dolphin with native KWin blur](Dolphin/README.md). This optional experiment runs independently of the Plasma style.
