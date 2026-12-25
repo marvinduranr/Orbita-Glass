@@ -3,9 +3,9 @@ import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 PlasmoidItem {
  id: root
- Layout.minimumWidth: 15
- Layout.maximumWidth: 15
- Layout.preferredWidth: 15
+ Layout.minimumWidth: 23
+ Layout.maximumWidth: 23
+ Layout.preferredWidth: 23
  preferredRepresentation: fullRepresentation
  fullRepresentation: Item {
   Rectangle {

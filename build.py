@@ -9,7 +9,7 @@ def write(name,s):
   ids=[x.get('id') for x in ET.fromstring(s).iter() if x.get('id')]
   assert len(ids)==len(set(ids))
  p.write_text(s)
-write('metadata.json',json.dumps({"KPlugin":{"Id":base.name,"Name":"Órbita Glass Dark","Description":"Midnight glass for Plasma panels and menus","Version":"0.2","Authors":[{"Name":"MarvinNation"}]},"X-Plasma-API":"5.0"},indent=2))
+write('metadata.json',json.dumps({"KPlugin":{"Id":base.name,"Name":"Órbita Glass Dark","Description":"Midnight glass for Plasma panels and menus","Version":"0.3","Authors":[{"Name":"MarvinNation"}]},"X-Plasma-API":"5.0"},indent=2))
 write('plasmarc','[Settings]\nFallbackTheme=Nordic-darker\n[AdaptiveTransparency]\nenabled=true\n[BlurBehindEffect]\nenabled=true\n[ContrastEffect]\nenabled=false\n')
 colors=''
 for k,b in dict(Window='27,32,57',Button='52,57,88',View='30,35,61',Selection='87,77,139',Tooltip='29,32,56',Header='33,39,67',Complementary='27,32,57').items():
@@ -37,7 +37,18 @@ def frame(pre,r,m,c,a,b=None):
   s+=f'<rect id="{pre}hint-stretch-borders" width="1" height="1" x="165" y="2"/>'
  mid=f'url(#{pre}g)' if b else c
  def shape(name,d,col):
-  return f'<path id="{pre}{name}" fill="{col}" fill-opacity="{a}" d="{d}"/>'
+  fill=f'<path fill="{col}" fill-opacity="{a}" d="{d}"/>'
+  strength=.26 if b and r==22 else {'selected-':.53,'selected+hover-':.69,'hover-':.32,'pressed-':.5,'base-':.25,'focus-':.65}.get(pre,0) if r==11 else 0
+  if not strength or name=='center':
+   return f'<g id="{pre}{name}">{fill}</g>'
+  end=w+2*r
+  edge={'top':f'M{r} .5h100','bottom':f'M{r} {end-.5}h100',
+        'left':f'M.5 {r}v100','right':f'M{end-.5} {r}v100'}
+  if name not in edge:
+   x,dx=(.5,1) if name.endswith('left') else (end-.5,-1)
+   y,dy=(.5,1) if name.startswith('top') else (end-.5,-1)
+   edge[name]=f'M{x} {y+dy*(r-.5)} Q{x} {y} {x+dx*(r-.5)} {y}'
+  return f'<g id="{pre}{name}">{fill}<path d="{edge[name]}" fill="none" stroke="#d4c5ff" stroke-opacity="{strength}"/></g>'
  s+=shape('center',f'M{r} {r}h100v100h-100Z',mid)
  s+=shape('top',f'M{r} 0h100v{r}h-100Z',mid)
  s+=shape('bottom',f'M{r} {w+r}h100v{r}h-100Z',mid)
@@ -57,4 +68,6 @@ for folder,a in [('',.69),('translucent/',.59),('opaque/',1),('solid/',1)]:
   parts=[frame(p,r,m,'#173544' if panel else '#192939',a,'#362858') for p in (['','thick-'] if panel else [''])]
   svg(folder+('widgets/panel-background' if panel else 'dialogs/background'),*parts,frame('mask-',r,m,'#000000',1))
 for name,states in [('viewitem',['normal','hover','selected','selected+hover','section']),('listitem',['normal','hover','pressed','section']),('tasks',['normal','hover','focus','attention','progress','minimized'])]:
- svg('widgets/'+name,*[frame(k+'-',9,4,{'attention':'#ffac83','focus':'#73dcd0','progress':'#90c8ff'}.get(k,'#c1acff'),dict(normal=0.001,section=.04,minimized=.04,hover=.17,focus=.23).get(k,.32)) for k in states])
+ svg('widgets/'+name,*[frame(k+'-',9 if name=='tasks' else 11,4,{'attention':'#ffac83','focus':'#73dcd0','progress':'#90c8ff'}.get(k,'#c1acff'),dict(normal=0.001,section=.04,minimized=.04,hover=.17,focus=.23).get(k,.32)) for k in states])
+
+svg('widgets/lineedit',frame('base-',11,7,'#292e4c',.88),frame('hover-',11,7,'#c1acff',.06),frame('focus-',11,7,'#c1acff',.09))
