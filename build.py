@@ -1,0 +1,58 @@
+from pathlib import Path
+import xml.etree.ElementTree as ET
+import json
+base=Path(__file__).resolve().parent/'OrbitaGlassDark'
+def write(name,s):
+ p=base/name
+ p.parent.mkdir(parents=True,exist_ok=True)
+ if name.endswith('.svg'):
+  ids=[x.get('id') for x in ET.fromstring(s).iter() if x.get('id')]
+  assert len(ids)==len(set(ids))
+ p.write_text(s)
+write('metadata.json',json.dumps({"KPlugin":{"Id":base.name,"Name":"Órbita Glass Dark","Description":"Midnight glass for Plasma panels and menus","Version":"0.1","Authors":[{"Name":"MarvinNation"}]},"X-Plasma-API":"5.0"},indent=2))
+write('plasmarc','[Settings]\nFallbackTheme=Nordic-darker\n[AdaptiveTransparency]\nenabled=true\n[BlurBehindEffect]\nenabled=true\n[ContrastEffect]\nenabled=false\n')
+colors=''
+for k,b in dict(Window='27,32,57',Button='52,57,88',View='30,35,61',Selection='87,77,139',Tooltip='29,32,56',Header='33,39,67',Complementary='27,32,57').items():
+ colors+=f"""[Colors:{k}]
+BackgroundNormal={b}
+BackgroundAlternate=48,53,85
+ForegroundNormal=248,247,255
+ForegroundInactive=188,192,216
+ForegroundLink=153,199,255
+ForegroundActive=201,184,255
+ForegroundPositive=117,224,208
+ForegroundNegative=255,146,145
+ForegroundNeutral=255,178,139
+DecorationFocus=192,169,255
+DecorationHover=126,221,214
+
+"""
+write('colors',colors.rstrip()+chr(10))
+def frame(pre,r,m,c,a,b=None):
+ w=100
+ s=''
+ if b:
+  s=f'<defs><linearGradient id="{pre}g"><stop stop-color="{c}"/><stop offset=".54" stop-color="#202342"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>'
+ mid=f'url(#{pre}g)' if b else c
+ def shape(name,d,col):
+  return f'<path id="{pre}{name}" fill="{col}" fill-opacity="{a}" d="{d}"/>'
+ s+=shape('center',f'M{r} {r}h100v100h-100Z',mid)
+ s+=shape('top',f'M{r} 0h100v{r}h-100Z',mid)
+ s+=shape('bottom',f'M{r} {w+r}h100v{r}h-100Z',mid)
+ for side,x,col,dx in [('left',0,c,1),('right',w+2*r,b or c,-1)]:
+  s+=shape(side,f'M{x} {r}h{dx*r}v100h{-dx*r}Z',col)
+  for edge,y,dy in [('top',0,1),('bottom',w+2*r,-1)]:
+   u,v=dx*r,dy*r
+   s+=shape(edge+side,f'M{x} {y+v}q0 {-v} {u} {-v}v{v}Z',col)
+ for side in ('left','right','top','bottom'):
+  s+=f'<rect id="{pre}hint-{side}-margin" width="{m}" height="{m}" x="155" y="2"/>'
+ return s
+def svg(name,*parts):
+ write(name+'.svg','<svg xmlns="http://www.w3.org/2000/svg" width="180" height="1600">'+''.join(f'<g transform="translate(0 {i*160})">{p}</g>' for i,p in enumerate(parts))+'</svg>')
+for folder,a in [('',.86),('translucent/',.78),('opaque/',1),('solid/',1)]:
+ for panel in [True,False]:
+  r,m=(16,6) if panel else (22,18)
+  parts=[frame(p,r,m,'#173544' if panel else '#192939',a,'#362858') for p in (['','thick-'] if panel else [''])]
+  svg(folder+('widgets/panel-background' if panel else 'dialogs/background'),*parts,frame('mask-',r,m,'#000000',1))
+for name,states in [('viewitem',['normal','hover','selected','selected+hover','section']),('listitem',['normal','hover','pressed','section']),('tasks',['normal','hover','focus','attention','progress','minimized'])]:
+ svg('widgets/'+name,*[frame(k+'-',9,4,{'attention':'#ffac83','focus':'#73dcd0','progress':'#90c8ff'}.get(k,'#c1acff'),dict(normal=0.001,section=.04,minimized=.04,hover=.17,focus=.23).get(k,.32)) for k in states])
