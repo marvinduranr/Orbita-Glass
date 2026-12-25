@@ -42,13 +42,16 @@ def frame(pre,r,m,c,a,b=None):
   if not strength or name=='center':
    return f'<g id="{pre}{name}">{fill}</g>'
   end=w+2*r
-  edge={'top':f'M{r} .5h100','bottom':f'M{r} {end-.5}h100',
-        'left':f'M.5 {r}v100','right':f'M{end-.5} {r}v100'}
+  # Filled strips keep each nine-slice tile inside its exact bounds.
+  edge={'top':f'M{r} 0h{w}v1h{-w}Z','bottom':f'M{r} {end}h{w}v-1h{-w}Z',
+        'left':f'M0 {r}v{w}h1v{-w}Z','right':f'M{end} {r}v{w}h-1v{-w}Z'}
   if name not in edge:
-   x,dx=(.5,1) if name.endswith('left') else (end-.5,-1)
-   y,dy=(.5,1) if name.startswith('top') else (end-.5,-1)
-   edge[name]=f'M{x} {y+dy*(r-.5)} Q{x} {y} {x+dx*(r-.5)} {y}'
-  return f'<g id="{pre}{name}">{fill}<path d="{edge[name]}" fill="none" stroke="#d4c5ff" stroke-opacity="{strength}"/></g>'
+   x,dx=(0,1) if name.endswith('left') else (end,-1)
+   y,dy=(0,1) if name.startswith('top') else (end,-1)
+   x1,y1=x+dx*r,y+dy*r
+   edge[name]=(f'M{x} {y1} Q{x} {y} {x1} {y} L{x1} {y+dy} '
+               f'Q{x+dx} {y+dy} {x+dx} {y1}Z')
+  return f'<g id="{pre}{name}">{fill}<path d="{edge[name]}" fill="#d4c5ff" fill-opacity="{strength}"/></g>'
  s+=shape('center',f'M{r} {r}h100v100h-100Z',mid)
  s+=shape('top',f'M{r} 0h100v{r}h-100Z',mid)
  s+=shape('bottom',f'M{r} {w+r}h100v{r}h-100Z',mid)
