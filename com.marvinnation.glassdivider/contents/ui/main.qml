@@ -19,6 +19,41 @@ PlasmoidItem {
  property Item launcher
  property Item logo
  property Item avatar
+ property Item taskList
+ property var highlights: []
+ Component {
+  id: highlight
+  Rectangle {
+   objectName: "orbitaTaskHover"
+   anchors.fill: parent
+   anchors.margins: 3
+   anchors.bottomMargin: 6
+   radius: 10
+   color: "#20c4b5ff"
+   border.color: "#70d4c5ff"
+   z: 5
+   opacity: parent && parent.containsMouse ? 1 : 0
+   Behavior on opacity { NumberAnimation { duration: 100 } }
+  }
+ }
+ function syncTasks() {
+  if (!taskList) return
+  let next = highlights.filter(item => item != null)
+  for (let task of taskList.children) {
+   if (!/^Task_/.test(String(task)) || typeof task.containsMouse !== "boolean") continue
+   if (task.children.some(child => child.objectName === "orbitaTaskHover")) continue
+   let item = highlight.createObject(task)
+   if (item) next.push(item)
+  }
+  highlights = next
+ }
+ Connections {
+  target: root.taskList
+  function onChildrenChanged() { Qt.callLater(root.syncTasks) }
+ }
+ Component.onDestruction: {
+  for (let item of highlights) if (item) item.destroy()
+ }
  function find(item, match, depth) {
   if (!item || depth < 0) return null
   if (match(item)) return item
@@ -30,6 +65,11 @@ PlasmoidItem {
  }
  function refresh() {
   if (!root.Window.window) return
+  if (!taskList) {
+   let manager = find(root.Window.window.contentItem, a => a.plasmoid && a.plasmoid.pluginName === "org.kde.plasma.icontasks", 18)
+   taskList = find(manager, a => /^TaskList_/.test(String(a)), 12)
+  }
+  syncTasks()
   if (!launcher) launcher = find(root.Window.window.contentItem,
    a => a.plasmoid && a.plasmoid.pluginName === "org.kde.plasma.kickoff", 18)
   if (!launcher) return

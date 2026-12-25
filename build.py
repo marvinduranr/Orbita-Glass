@@ -92,7 +92,7 @@ svg('widgets/tasks','<rect id="hint-stretch-borders" width="1" height="1"/>',
     task('minimized','#c4b5ff',.01,18,.68),
     task('focus','#78e6d6',.15,65,1),
     task('attention','#ffb083',.19,65,1),
-    task('hover','#c4b5ff',.17,0,0),
+    task('hover','#c4b5ff',.001,0,0),
     task('progress','#90c8ff',.32,0,0))
 
 def thumb(prefix,color,alpha,pad):
