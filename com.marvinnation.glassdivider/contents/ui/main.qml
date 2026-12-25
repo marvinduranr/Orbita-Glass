@@ -34,10 +34,13 @@ PlasmoidItem {
    a => a.plasmoid && a.plasmoid.pluginName === "org.kde.plasma.kickoff", 18)
   if (!launcher) return
   logo = find(launcher.compactRepresentationItem,
-   a => /^Icon\(/.test(String(a)) && a.width === 32, 5)
+   a => /^Icon\(/.test(String(a)) && a.visible && a.width > 0 && String(a.source).includes("distributor-logo-steamdeck"), 5)
   avatar = find(launcher.fullRepresentationItem,
    a => /^Avatar_/.test(String(a)), 12)
-  if (logo) logo.scale = 1.5
+  if (logo) {
+   logo.roundToIconSize = false
+   logo.scale = Qt.binding(function() { return Math.min(1.5, 48 / Math.max(1, this.width)) })
+  }
   if (avatar) avatar.scale = Qt.binding(function() { return 42 / Math.max(1, this.width) })
  }
  Connections {
