@@ -1,0 +1,26 @@
+QWidget { color:#f4f4ff; selection-background-color:#484469; selection-color:#ffffff; }
+QMainWindow {background:qlineargradient(x1:0,y1:1,x2:1,y2:0,stop:0 rgba(23,67,82,120),stop:.32 rgba(19,31,54,136),stop:.64 rgba(30,34,63,129),stop:1 rgba(72,51,121,113));border-bottom-left-radius:14px;border-bottom-right-radius:14px}
+QToolBar,QStatusBar,QDockWidget,QSplitter,QSplitter::handle {background:transparent;border:none}
+QToolBar {padding:8px;spacing:4px}
+QToolButton {background:transparent;border:1px solid transparent;border-radius:9px;padding:6px}
+QToolButton:hover,QToolButton:checked {background:rgba(192,172,255,34);border-color:rgba(204,190,255,105)}
+QAbstractScrollArea {background:transparent;border:none}
+QAbstractItemView {background:transparent;border:0;padding:8px}
+QLineEdit,KUrlNavigator {background:rgba(203,193,255,28);border:1px solid #666482;border-radius:10px;padding:4px}
+QMenu,QToolTip,QComboBox {background:#242942;color:white;border:1px solid #585877;padding:5px}
+QScrollBar:vertical {background:transparent;width:10px;margin:0}
+QScrollBar::handle:vertical {background:rgba(199,183,255,115);border-radius:3px;min-height:30px;margin:0 3px}
+QScrollBar::handle:vertical:hover {background:#85ded5}
+QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical {height:0}
+QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical {background:transparent}
+QMenu::item:selected {background:#484469;border-radius:5px}
+QToolButton:disabled {color:#a0a6bc}
+QDockWidget {padding:3px}
+QMainWindow::separator {background:transparent;width:7px}
+QMainWindow::separator:hover {background:rgba(189,166,255,45)}
+QToolBar {border-bottom:1px solid rgba(190,180,255,26)}
+QToolButton:pressed {background:rgba(117,224,209,45);border-color:rgba(117,224,209,115)}
+KUrlNavigator:hover {border-color:rgba(194,181,255,145)}
+QQuickWidget {background:transparent;border:none}
+QPushButton {background:#393e60;border:1px solid #696589;border-radius:8px;padding:6px 14px}
+QPushButton:hover {background:#524a75}
