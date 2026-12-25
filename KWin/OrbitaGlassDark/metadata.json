@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "aurorae",
+  "KPlugin": {
+    "Id": "OrbitaGlassDark",
+    "Name": "\u00d3rbita Glass Dark",
+    "Description": "Midnight window frames with pastel controls",
+    "Authors": [
+      {
+        "Name": "MarvinNation"
+      }
+    ],
+    "Version": "0.1",
+    "ServiceTypes": [
+      "aurorae"
+    ]
+  }
+}

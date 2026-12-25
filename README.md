@@ -37,3 +37,7 @@ For a smaller two-line clock, disable automatic font sizing in Digital Clock set
 ## Dolphin preview
 
 [Build and launch Dolphin with native KWin blur](Dolphin/README.md). This optional experiment runs independently of the Plasma style.
+
+## KWin window decoration
+
+[Install Órbita Glass Dark for Aurorae](KWin/README.md) to match the Dolphin preview.
