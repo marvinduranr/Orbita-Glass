@@ -2,6 +2,10 @@
 
 This Aurorae decoration adds rounded upper corners, a centered title and circular controls to windows decorated by KWin. The optional [Dolphin bridge](../Dolphin/) handles the lower corners in Dolphin Glass.
 
+## Standalone use
+
+You can use this decoration with another global theme, color scheme or icon set. Only Aurorae is required. The decoration does not enable application blur. Keep both metadata files in the theme directory so the Window Decorations picker can discover it.
+
 ## Install
 
 From the repository root, run these commands for a first installation.

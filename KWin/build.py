@@ -5,6 +5,14 @@ d.mkdir(exist_ok=True)
 def save(file,s):
  if file.endswith('.svg'): ET.fromstring(s)
  (d/file).write_text(s)
+save('metadata.desktop',f'''[Desktop Entry]
+Name=Órbita Glass Dark
+Comment=Midnight window frames with pastel controls
+X-KDE-PluginInfo-Name={name}
+X-KDE-PluginInfo-Author=MarvinNation
+X-KDE-PluginInfo-Version=0.1
+X-KDE-PluginInfo-EnabledByDefault=true
+''')
 save('metadata.json',json.dumps(dict(KPackageStructure='aurorae',KPlugin=dict(Id=name,Name='Órbita Glass Dark',Description='Midnight window frames with pastel controls',Authors=[dict(Name='MarvinNation')],Version='0.1',ServiceTypes=['aurorae'])),indent=2))
 save(name+'rc','''[General]
 ActiveTextColor=246,245,255

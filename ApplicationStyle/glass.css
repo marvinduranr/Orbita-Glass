@@ -1,36 +1,36 @@
 /* Órbita Glass Dark — MarvinNation */
 button, combobox, textfield, searchfield, spinbox, textarea {
     border-radius: 8px;
-    border: 1px solid #646886;
+    border: 1px solid mix(var(--window-background-color), var(--window-text-color), 0.32);
 }
 button {
-    background-color: #bfafff;
-    color: #19182e;
+    background-color: var(--highlight-color);
+    color: var(--highlight-text-color);
 }
-button:hovered { background-color: #d5caff; }
-button:pressed, button:checked { background-color: #a595ea; }
-button.flat { background-color: transparent; color: #eeeaff; }
-button:disabled { background-color: #353953; color: #989cb4; }
-combobox { background-color: #343956; color: #f3f1ff; }
-textfield, searchfield, spinbox, textarea { background-color: #1b2037; color: #f3f1ff; }
-button:visual-focus, combobox:visual-focus, textfield:active-focus, searchfield:active-focus, spinbox:active-focus, textarea:active-focus { border-color: #c6afff; }
-tabwidget { background-color: #21263f; border-radius: 10px; }
-tabbutton { background-color: #292e4b; color: #f4f1ff; border-radius: 7px; }
-tabbutton:hovered { background-color: #48456a; }
-tabbutton:checked, tabbutton:highlighted { background-color: #bfafff; color: #19182e; border-color: #bfafff; }
-checkbox > indicator, radiobutton > indicator { background-color: #222844; border: 1px solid #aaaacb; }
-checkbox:checked > indicator { background-color: #bfafff; border-color: #bfafff; background-image: url("../images/checkmark.svg") mask #19182e; }
-radiobutton:checked > indicator { border-color: #c5afff; background-image: url("../images/radio.svg") mask #c5afff; }
-slider, progressbar { background-color: #4b5170; border-radius: 4px; }
-slider > fill, slider > handle { background-color: #beaaff; border-color: #beaaff; }
-progressbar > track, progressbar > chunk { background-color: #71e3d0; border-color: #71e3d0; border-radius: 4px; }
-scrollbar > handle { background-color: #998bc7; border-radius: 6px; }
-scrollbar:hovered > handle { background-color: #c4afff; }
+button:hovered { background-color: mix(var(--highlight-color), var(--window-text-color), 0.3); }
+button:pressed, button:checked { background-color: mix(var(--highlight-color), var(--window-background-color), 0.18); }
+button.flat { background-color: transparent; color: var(--view-text-color); }
+button:disabled { background-color: var(--button-disabled-background-color); color: var(--button-disabled-text-color); }
+combobox { background-color: var(--button-active-background-color); color: var(--view-text-color); }
+textfield, searchfield, spinbox, textarea { background-color: var(--view-background-color); color: var(--view-text-color); }
+button:visual-focus, combobox:visual-focus, textfield:active-focus, searchfield:active-focus, spinbox:active-focus, textarea:active-focus { border-color: var(--highlight-color); }
+tabwidget { background-color: var(--window-background-color); border-radius: 10px; }
+tabbutton { background-color: var(--button-active-background-color); color: var(--button-active-text-color); border-radius: 7px; }
+tabbutton:hovered { background-color: mix(var(--window-background-color), var(--window-text-color), 0.22); }
+tabbutton:checked, tabbutton:highlighted { background-color: var(--highlight-color); color: var(--highlight-text-color); border-color: var(--highlight-color); }
+checkbox > indicator, radiobutton > indicator { background-color: mix(var(--view-background-color), var(--window-text-color), 0.04); border: 1px solid mix(var(--window-background-color), var(--window-text-color), 0.55); }
+checkbox:checked > indicator { background-color: var(--highlight-color); border-color: var(--highlight-color); background-image: url("../images/checkmark.svg") mask var(--highlight-text-color); }
+radiobutton:checked > indicator { border-color: var(--highlight-color); background-image: url("../images/radio.svg") mask var(--highlight-color); }
+slider, progressbar { background-color: mix(var(--window-background-color), var(--window-text-color), 0.22); border-radius: 4px; }
+slider > fill, slider > handle { background-color: var(--highlight-color); border-color: var(--highlight-color); }
+progressbar > track, progressbar > chunk { background-color: var(--positive-text); border-color: var(--positive-text); border-radius: 4px; }
+scrollbar > handle { background-color: mix(var(--window-background-color), var(--highlight-color), 0.76); border-radius: 6px; }
+scrollbar:hovered > handle { background-color: mix(var(--highlight-color), var(--window-text-color), 0.09); }
 tabbutton[direction="top"]:highlighted, tabbutton[direction="top"]:checked {
-    background-color: #bfafff;
-    color: #19182e;
-    border: 1px solid #bfafff;
+    background-color: var(--highlight-color);
+    color: var(--highlight-text-color);
+    border: 1px solid var(--highlight-color);
     border-radius: 7px;
 }
-radiobutton:checked > indicator { background-color: #21263f; }
+radiobutton:checked > indicator { background-color: var(--window-background-color); }
 widget { background-color: transparent; }
