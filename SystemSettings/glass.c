@@ -76,13 +76,8 @@ void _ZN7QWidget4showEv(void *widget) {
 // Reserve alpha before System Settings creates its native Wayland surface.
 void _ZN11QMainWindowC2EP7QWidget6QFlagsIN2Qt10WindowTypeEE(void *w,void *parent,unsigned flags) {
     void (*init)(void *,void *,unsigned) = dlsym(RTLD_NEXT,"_ZN11QMainWindowC2EP7QWidget6QFlagsIN2Qt10WindowTypeEE");
-    // Use the same QWidget backing store as Dolphin for the tinted underlay.
-    static bool ready=false;
-    if (!ready) {
-        extern void graphics(int) __asm__("_ZN12QQuickWindow14setGraphicsApiEN20QSGRendererInterface11GraphicsApiE");
-        graphics(1); // QSGRendererInterface::Software
-        ready=true;
-    }
+    extern void alpha(bool) __asm__("_ZN12QQuickWindow21setDefaultAlphaBufferEb");
+    alpha(true);
     title_scheme();
     init(w,parent,flags);
     attribute(w,120,true);
@@ -137,6 +132,7 @@ void _ZN7QWidget10paintEventEP11QPaintEvent(void *widget,void *event) {
     end(p);
 }
 
+static void refresh_surfaces(void *widget);
 extern void clear_color(void *,const void *) __asm__("_ZN12QQuickWidget13setClearColorERK6QColor");
 void _ZN12QQuickWidget9showEventEP10QShowEvent(void *widget,void *event) {
     void (*show)(void *,void *)=dlsym(RTLD_NEXT,"_ZN12QQuickWidget9showEventEP10QShowEvent");
@@ -144,6 +140,7 @@ void _ZN12QQuickWidget9showEventEP10QShowEvent(void *widget,void *event) {
     void *c[8];
     color(c,19);
     clear_color(widget,c);
+    refresh_surfaces(widget);
 }
 
 // Inspect the live tree after a paint, without retaining any QML objects.

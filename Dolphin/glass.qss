@@ -29,3 +29,4 @@ QToolButton:pressed {background:rgba(117,224,209,45);border-color:rgba(117,224,2
 KFilePlacesView::item:hover {background:rgba(192,172,255,30);border-radius:9px}
 KFilePlacesView::item:selected {border:1px solid rgba(199,182,255,85);border-radius:9px}
 KUrlNavigator:hover {border-color:rgba(194,181,255,145)}
+InformationPanel, InformationPanelContent, InformationPanel QScrollArea, InformationPanel QScrollArea > QWidget, InformationPanel QWidget#qt_scrollarea_viewport, InformationPanelContent QWidget { background: transparent; }

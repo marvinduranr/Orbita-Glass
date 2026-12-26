@@ -7,3 +7,10 @@ name=OrbitaGlassDark
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.kwin.aurorae
 theme=__aurorae__svg__OrbitaGlassDark
+
+[kdeglobals][KDE]
+widgetStyle=Union
+unionStyle=orbitaglassdark
+
+[kdeglobals][General]
+ColorScheme=OrbitaGlassDark
