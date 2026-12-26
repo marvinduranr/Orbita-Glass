@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Wallpaper/Images",
+    "KPlugin": {
+        "Id": "OrbitaGlassObservatorio",
+        "Name": "Órbita Glass Dark — Observatorio",
+        "Authors": [
+            {
+                "Name": "MarvinNation"
+            }
+        ]
+    }
+}

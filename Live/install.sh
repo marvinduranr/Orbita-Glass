@@ -14,7 +14,7 @@ mv "$root/live.new" "$root/live.so"
 install -m644 Dolphin/glass.qss "$root/dolphin/"
 mkdir -p "$root/Session"
 install -m644 Session/{build.py,sync.py,OrbitaSurface.qml} "$root/Session/"
-install -m755 Global/{dbus.sh,panel.sh,motion.sh} "$root/"
+install -m755 Global/{dbus.sh,panel.sh,motion.sh,wallpaper.sh} "$root/"
 cp -R "$widget" "$data/plasma/plasmoids/"
 python3 Global/integrate.py
 cp Global/orbita-motion.{service,path} "$units/"

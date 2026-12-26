@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Wallpaper/Images",
+    "KPlugin": {
+        "Id": "OrbitaGlassCordillera",
+        "Name": "Órbita Glass Dark — Cordillera",
+        "Authors": [
+            {
+                "Name": "MarvinNation"
+            }
+        ]
+    }
+}

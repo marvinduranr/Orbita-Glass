@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Wallpaper/Images",
+    "KPlugin": {
+        "Id": "OrbitaGlassEclipse",
+        "Name": "Órbita Glass Dark — Eclipse",
+        "Authors": [
+            {
+                "Name": "MarvinNation"
+            }
+        ]
+    }
+}

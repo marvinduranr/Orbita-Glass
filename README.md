@@ -13,6 +13,8 @@ The installer writes to the current user's data directories and sets the Union s
 
 ## Individual components
 
+- [Official wallpaper collection](Wallpapers/README.md)
+
 - **Plasma Style** — Copy `OrbitaGlassDark` to `~/.local/share/plasma/desktoptheme/`. Standard Breeze artwork fills any gaps. Select the style in Plasma Style.
 - [Application Style and Colors](ApplicationStyle/README.md)
 - [Window Decorations](KWin/README.md)

@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Wallpaper/Images",
+    "KPlugin": {
+        "Id": "OrbitaGlassMarea",
+        "Name": "Órbita Glass Dark — Marea",
+        "Authors": [
+            {
+                "Name": "MarvinNation"
+            }
+        ]
+    }
+}
