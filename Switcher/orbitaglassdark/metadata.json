@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Id": "orbitaglassdark",
+        "Name": "Órbita Glass Dark",
+        "Description": "Window previews with lavender selection and mint indicators",
+        "Icon": "preferences-system-windows-switcher",
+        "Authors": [{"Name": "MarvinNation"}],
+        "Version": "0.1"
+    }
+}

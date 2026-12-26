@@ -9,6 +9,8 @@ if [[ ! -f "$data/icons/Orbita-Libre/index.theme" && ! -f /usr/share/icons/Orbit
  exit 1
 fi
 ApplicationStyle/install.sh
+mkdir -p "$data/kwin/tabbox"
+cp -R Switcher/orbitaglassdark "$data/kwin/tabbox/"
 mkdir -p "$data/plasma/desktoptheme" "$data/aurorae/themes" "$data/plasma/look-and-feel" "$conf/kdedefaults"
 cp -R OrbitaGlassDark "$data/plasma/desktoptheme/"
 cp -R KWin/OrbitaGlassDark "$data/aurorae/themes/"

@@ -7,13 +7,12 @@ QToolButton:hover,QToolButton:checked {background:rgba(192,172,255,34);border-co
 QAbstractScrollArea {background:transparent;border:none}
 QAbstractItemView {background:transparent;border:0;padding:8px}
 QLineEdit,KUrlNavigator {background:rgba(203,193,255,28);border:1px solid #666482;border-radius:10px;padding:4px}
-QMenu,QToolTip,QComboBox {background:#242942;color:white;border:1px solid #585877;padding:5px}
+QToolTip,QComboBox {background:#242942;color:white;border:1px solid #585877;padding:5px}
 QScrollBar:vertical {background:transparent;width:10px;margin:0}
 QScrollBar::handle:vertical {background:rgba(199,183,255,115);border-radius:3px;min-height:30px;margin:0 3px}
 QScrollBar::handle:vertical:hover {background:#85ded5}
 QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical {height:0}
 QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical {background:transparent}
-QMenu::item:selected {background:#484469;border-radius:5px}
 QToolButton:disabled {color:#a0a6bc}
 QDockWidget {padding:3px}
 QMainWindow::separator {background:transparent;width:7px}

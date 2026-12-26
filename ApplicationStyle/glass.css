@@ -34,3 +34,17 @@ tabbutton[direction="top"]:highlighted, tabbutton[direction="top"]:checked {
 }
 radiobutton:checked > indicator { background-color: var(--window-background-color); }
 widget { background-color: transparent; }
+
+/* Keep menu contrast tied to the active color scheme. */
+menu {
+    border-radius: 12px;
+    padding: 6px;
+    border: 1px solid mix(var(--window-background-color), var(--highlight-color), 0.34);
+    background-color: mix(var(--window-background-color), var(--highlight-color), 0.05);
+}
+menuitem { border-radius: 7px; spacing: 7px; }
+menuitem:hovered, menuitem.with-submenu:highlighted {
+    background-color: mix(var(--window-background-color), var(--highlight-color), 0.24);
+    border: 1px solid mix(var(--window-background-color), var(--highlight-color), 0.46);
+    color: var(--window-text-color);
+}

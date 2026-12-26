@@ -130,3 +130,21 @@ for folder in ('','translucent/','opaque/','solid/'):
  svg(folder+'widgets/tooltip',
      frame('',12,9,'#192939',1 if folder in ('opaque/','solid/') else .91,'#362858'),
      frame('mask-',12,9,'#000000',1))
+
+# Plasma progress indicators and horizontal / vertical sliders.
+for axis in ('horizontal','vertical'):
+ svg('widgets/bar_meter_'+axis,
+     '<rect id="hint-bar-size" width="8" height="8"/>',
+     frame('bar-inactive-',3,3,'#c7bdff',.24),
+     frame('bar-active-',3,3,'#78e6d6',1))
+
+def slider_handle(axis):
+ return ''.join(
+     f'<circle id="{axis}-slider-{state}" cx="12" cy="12" r="{r}" fill="{color}" fill-opacity="{alpha}"/>'
+     for state,r,color,alpha in [('shadow',9,'#101630',.62),('handle',8,'#c5b6ff',1),
+                                 ('hover',10,'#abfff2',.35),('focus',11,'#96bfff',.38)])
+
+svg('widgets/slider','<rect id="hint-handle-size" width="22" height="22"/>',
+    frame('groove-',3,3,'#c7bdff',.26),
+    frame('groove-highlight-',3,3,'#78e6d6',1),
+    slider_handle('horizontal'),slider_handle('vertical'))

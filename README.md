@@ -16,6 +16,7 @@ The installer writes to the current user's data directories and sets the Union s
 - **Plasma Style** — Copy `OrbitaGlassDark` to `~/.local/share/plasma/desktoptheme/`. Standard Breeze artwork fills any gaps. Select the style in Plasma Style.
 - [Application Style and Colors](ApplicationStyle/README.md)
 - [Window Decorations](KWin/README.md)
+- [Window Switcher](Switcher/README.md) — Alt+Tab previews for KWin.
 - [Global Theme](Global/README.md)
 - **Glass Divider** — Install with `kpackagetool6 -t Plasma/Applet -i ./com.marvinnation.glassdivider`. Place it on a horizontal panel between groups of widgets.
 
