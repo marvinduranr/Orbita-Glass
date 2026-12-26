@@ -7,11 +7,9 @@ case "$1" in
 esac
 shift
 dir="$(dirname "$0")/$folder"
-theme=$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage || :)
-if [[ $theme == com.marvinnation.orbitaglass.desktop && -r "$dir/glass.so" && -r "$dir/glass.qss" && -x /lib64/ld-linux-x86-64.so.2 && "$dir" != *" "* ]]; then
- export ORBITA_TITLE_SCHEME="$dir/OrbitaGlass.colors"
- args=()
- if [[ $app == dolphin ]]; then args+=(-stylesheet "$dir/glass.qss" --new-window); fi
- exec /lib64/ld-linux-x86-64.so.2 --preload "$dir/glass.so" "/usr/bin/$app" "${args[@]}" "$@"
+live="$(dirname "$0")/live.so"
+if [[ -r "$live" && -x /lib64/ld-linux-x86-64.so.2 && "$live" != *" "* ]]; then
+ export ORBITA_APP="$app" ORBITA_CSS="$dir/glass.qss"
+ exec /lib64/ld-linux-x86-64.so.2 --preload "$live" "/usr/bin/$app" "$@"
 fi
 exec "/usr/bin/$app" "$@"

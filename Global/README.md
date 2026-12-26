@@ -5,7 +5,7 @@ Install the companion ApplicationStyle package for KDE Union controls and the Or
 
 ## Application integration
 
-After installing the Dolphin and System Settings bridges, run `python3 integrate.py` to register the original KDE desktop IDs locally. This preserves the distribution files. The helper checks the active global theme each time an application starts. It forwards arguments to the stock executable when another theme is active. Close and reopen existing instances after switching. Direct executable calls and D-Bus activation bypass desktop entries. Run the integration again after distribution desktop file changes.
+Run `python3 integrate.py` to register the managed desktop entries. Build and install the Live component described in ../Live/README.md for dynamic switching. Reopen existing instances once after installation. Direct executable calls and D-Bus activation can bypass desktop entries.
 
 The personal setup includes a copy of the installed Aurora splash for future theme switches. The standalone preview entries are hidden from menus.
 

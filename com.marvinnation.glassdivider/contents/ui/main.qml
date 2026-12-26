@@ -1,15 +1,28 @@
 import QtQuick
 import QtQuick.Layouts
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 PlasmoidItem {
  id: root
- Layout.minimumWidth: 23
- Layout.maximumWidth: 23
- Layout.preferredWidth: 23
+ readonly property bool active: Plasmoid.configuration.glassEnabled
+ readonly property bool primary: active && Plasmoid.configuration.primaryDivider
+ Plasmoid.status: active ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.HiddenStatus
+ onPrimaryChanged: {
+  if (primary) { retry.attempts=0; retry.restart(); Qt.callLater(root.refresh) }
+  else {
+   for (let item of highlights) if(item) item.destroy()
+   highlights=[]
+   taskList=null
+  }
+ }
+ Layout.minimumWidth: active ? 23 : 0
+ Layout.maximumWidth: active ? 23 : 0
+ Layout.preferredWidth: active ? 23 : 0
  preferredRepresentation: fullRepresentation
  fullRepresentation: Item {
   Rectangle {
    anchors.centerIn: parent
+   visible: root.active
    width: 1
    height: parent.height * 0.62
    color: "#80c8c1ff"
@@ -37,7 +50,7 @@ PlasmoidItem {
   }
  }
  function syncTasks() {
-  if (!taskList) return
+  if (!primary || !taskList) return
   let next = highlights.filter(item => item != null)
   for (let task of taskList.children) {
    if (!/^Task_/.test(String(task)) || typeof task.containsMouse !== "boolean") continue
@@ -64,7 +77,7 @@ PlasmoidItem {
   return null
  }
  function refresh() {
-  if (!root.Window.window) return
+  if (!primary || !root.Window.window) return
   if (!taskList) {
    let manager = find(root.Window.window.contentItem, a => a.plasmoid && a.plasmoid.pluginName === "org.kde.plasma.icontasks", 18)
    taskList = find(manager, a => /^TaskList_/.test(String(a)), 12)
@@ -77,11 +90,24 @@ PlasmoidItem {
    a => /^Icon\(/.test(String(a)) && a.visible && a.width > 0 && String(a.source).includes("distributor-logo-steamdeck"), 5)
   avatar = find(launcher.fullRepresentationItem,
    a => /^Avatar_/.test(String(a)), 12)
-  if (logo) {
-   logo.roundToIconSize = false
-   logo.scale = Qt.binding(function() { return Math.min(1.5, 48 / Math.max(1, this.width)) })
-  }
-  if (avatar) avatar.scale = Qt.binding(function() { return 42 / Math.max(1, this.width) })
+ }
+ Binding {
+  target: root.logo
+  property: "roundToIconSize"
+  value: false
+  when: root.primary && !!root.logo
+ }
+ Binding {
+  target: root.logo
+  property: "scale"
+  value: root.logo ? Math.min(1.5,48/Math.max(1,root.logo.width)) : 1
+  when: root.primary && !!root.logo
+ }
+ Binding {
+  target: root.avatar
+  property: "scale"
+  value: root.avatar ? 42/Math.max(1,root.avatar.width) : 1
+  when: root.primary && !!root.avatar
  }
  Connections {
   target: root.launcher
@@ -89,8 +115,9 @@ PlasmoidItem {
   function onExpandedChanged() { Qt.callLater(root.refresh) }
  }
  Timer {
-  interval: 1200
-  running: true
+  id: retry
+  interval: 900
+  running: root.primary
   repeat: true
   property int attempts: 0
   onTriggered: {

@@ -2,14 +2,15 @@
 set -eu
 q=/usr/lib64/qt6/bin/qdbus
 flag="$XDG_RUNTIME_DIR/orbita-glass-wobbly"
+bash "$(dirname "$0")/panel.sh"
 effect() { "$q" org.kde.KWin /Effects "org.kde.kwin.Effects.$1" wobblywindows; }
-if [[ $(kreadconfig6 --file plasmarc --group Theme --key name) == OrbitaGlassDark ]]; then
+if [[ $(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage) == com.marvinnation.orbitaglass.desktop ]]; then
     # Optional per-user panel preference. Plasma can resize the panel during a style change.
     panel=$(kreadconfig6 --file orbitaglassrc --group Panel --key Id || :)
     height=$(kreadconfig6 --file orbitaglassrc --group Panel --key Height || :)
     if [[ $panel =~ ^[1-9][0-9]*$ && $height =~ ^[1-9][0-9]{1,2}$ ]]; then
         sleep 1
-        if [[ $(kreadconfig6 --file plasmarc --group Theme --key name) == OrbitaGlassDark ]]; then
+        if [[ $(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage) == com.marvinnation.orbitaglass.desktop ]]; then
             "$q" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "var p=panelById($panel); if(p && p.location===\"bottom\" && p.height!=$height) p.height=$height;"
         fi
     fi
