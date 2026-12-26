@@ -9,8 +9,8 @@ def write(name,s):
   ids=[x.get('id') for x in ET.fromstring(s).iter() if x.get('id')]
   assert len(ids)==len(set(ids))
  p.write_text(s)
-write('metadata.json',json.dumps({"KPlugin":{"Id":base.name,"Name":"Órbita Glass Dark","Description":"Midnight glass for Plasma panels and menus","Version":"0.3","Authors":[{"Name":"MarvinNation"}]},"X-Plasma-API":"5.0"},indent=2))
-write('plasmarc','[Settings]\nFallbackTheme=Nordic-darker\n[AdaptiveTransparency]\nenabled=true\n[BlurBehindEffect]\nenabled=true\n[ContrastEffect]\nenabled=false\n')
+write('metadata.json',json.dumps({"KPackageStructure":"Plasma/Theme","KPlugin":{"Id":base.name,"Name":"Órbita Glass Dark","Description":"Midnight glass for Plasma panels and menus","Version":"0.3","Authors":[{"Name":"MarvinNation"}]},"X-Plasma-API":"5.0"},indent=2))
+write('plasmarc','[Settings]\nFallbackTheme=default\n[AdaptiveTransparency]\nenabled=true\n[BlurBehindEffect]\nenabled=true\n[ContrastEffect]\nenabled=false\n')
 colors=''
 for k,b in dict(Window='27,32,57',Button='52,57,88',View='30,35,61',Selection='87,77,139',Tooltip='29,32,56',Header='33,39,67',Complementary='27,32,57').items():
  colors+=f"""[Colors:{k}]

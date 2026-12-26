@@ -87,7 +87,7 @@ PlasmoidItem {
    a => a.plasmoid && a.plasmoid.pluginName === "org.kde.plasma.kickoff", 18)
   if (!launcher) return
   logo = find(launcher.compactRepresentationItem,
-   a => /^Icon\(/.test(String(a)) && a.visible && a.width > 0 && String(a.source).includes("distributor-logo-steamdeck"), 5)
+   a => /^Icon\(/.test(String(a)) && a.visible && a.width > 0 && typeof a.roundToIconSize === "boolean" && !!a.source, 5)
   avatar = find(launcher.fullRepresentationItem,
    a => /^Avatar_/.test(String(a)), 12)
  }

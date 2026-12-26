@@ -1,5 +1,5 @@
 [Settings]
-FallbackTheme=Nordic-darker
+FallbackTheme=default
 [AdaptiveTransparency]
 enabled=true
 [BlurBehindEffect]

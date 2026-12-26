@@ -1,14 +1,13 @@
 #!/bin/bash
 set -eu
-q=/usr/lib64/qt6/bin/qdbus
-id=$(kreadconfig6 --file orbitaglassrc --group Panel --key Id || :)
-[[ $id =~ ^[1-9][0-9]*$ ]] || exit 0
+source "$(dirname "$0")/dbus.sh"
 enabled=false
 if [[ $(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage) == com.marvinnation.orbitaglass.desktop ]]; then enabled=true; fi
 "$q" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "
-var p=panelById($id), enabled=$enabled, primary=true;
-if(p) {
- var items=p.widgets();
+var list=panels(), enabled=$enabled;
+for(var n=0;n<list.length;n++){
+ var p=list[n], primary=true, items=p.widgets();
+ if(!items.some(function(w){ return w.type==='com.marvinnation.glassdivider'; })) continue;
  for(var i=0;i<items.length;i++){
   var item=items[i];
   if(item.type==='com.marvinnation.glassdivider'){

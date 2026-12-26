@@ -1,7 +1,7 @@
 <kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
  <kcfgfile name=""/>
  <group name="General">
-  <entry name="glassEnabled" type="Bool"><default>false</default></entry>
+  <entry name="glassEnabled" type="Bool"><default>true</default></entry>
   <entry name="primaryDivider" type="Bool"><default>false</default></entry>
  </group>
 </kcfg>

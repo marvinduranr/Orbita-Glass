@@ -1,47 +1,32 @@
-# Órbita Glass
+# Órbita Glass Dark
 
-A dark Plasma desktop style by MarvinNation, developed on Bazzite with KDE Plasma 6. The first prototype brings midnight blue, mint and lavender to the panel and native Kickoff launcher.
+A Plasma 6 desktop theme by MarvinNation, tested on Bazzite with Plasma 6.8. It combines midnight blue surfaces, lavender controls and mint progress bars.
 
-## Try Glass Dark 0.3
+## Install
 
-Install Nordic-darker first for the same fallback artwork used during development. From the repository root, run these commands for a first installation.
+1. Install [Órbita Libre](https://www.opendesktop.org/p/2384935/) using the public theme ID `Orbita-Libre`.
+2. Check that KDE Union, the Breeze Union style, Breeze Dark colors, Aurorae, Python 3 and kwriteconfig6 are available.
+3. Run `./install.sh` from this repository.
+4. Select **Órbita Glass Dark** under System Settings → Global Theme. Choose the appearance settings. Existing desktop layouts are preserved.
 
-```sh
-mkdir -p ~/.local/share/plasma/desktoptheme
-cp -R OrbitaGlassDark ~/.local/share/plasma/desktoptheme/
-plasma-apply-desktoptheme OrbitaGlassDark
-```
+The installer writes to the current user's data directories and sets the Union style ID in KDE defaults. It does not install compiled code or restart the desktop.
 
-The style also affects other Plasma popups. For the development layout, enable a floating, translucent panel, center it, set its height to 56 and choose Fit Content. Resize Kickoff to approximately 780 × 628. These layout preferences are separate from the theme.
+## Individual components
 
-To switch back, select your previous Plasma Style in System Settings. Panel geometry and launcher size can be adjusted independently.
+- **Plasma Style** — Copy `OrbitaGlassDark` to `~/.local/share/plasma/desktoptheme/`. Standard Breeze artwork fills any gaps. Select the style in Plasma Style.
+- [Application Style and Colors](ApplicationStyle/README.md)
+- [Window Decorations](KWin/README.md)
+- [Global Theme](Global/README.md)
+- **Glass Divider** — Install with `kpackagetool6 -t Plasma/Applet -i ./com.marvinnation.glassdivider`. Place it on a horizontal panel between groups of widgets.
 
-## Design reference
+## Optional Live integration
 
-The mockup below shows the intended direction. The prototype uses native Kickoff layout and your existing icons. Application window styling is outside this version.
+[Live](Live/README.md) provides application blur and dynamic switching on supported x86-64 desktops. It manages only panels where you have placed a Glass Divider. On those panels it adjusts the clock and adds Kickoff and task highlights while the theme is active. It also temporarily disables Wobbly Windows to avoid blur artifacts.
 
-![Dark launcher and floating panel concept](Launcher-Dark.png)
+The [Dolphin](Dolphin/) and [Settings](SystemSettings/) preview launchers are separate development tools. They are not required for Live.
 
 ## Development
 
-Run `python3 build.py` to regenerate the tracked theme files and validate the SVG structure. Review changes with `git diff` before committing.
+Run `python3 build.py` to regenerate the Plasma style and check SVG IDs. Review generated changes before publishing.
 
-## Optional panel dividers (0.2)
-
-Install with `kpackagetool6 -t Plasma/Applet -i ./com.marvinnation.glassdivider` and add one Órbita Glass Divider on each side of the task manager. The widget also scales the native Kickoff avatar and launcher icon on this panel. This experimental feature depends on Plasma 6.8 internal QML items and may stop working after a Plasma update. Remove both dividers and restart Plasma to restore native sizing.
-
-The style uses 69% opacity for standard surfaces and 59% for translucent surfaces. KWin controls blur intensity globally. The theme does not change KWin settings on installation.
-
-For a smaller two-line clock, disable automatic font sizing in Digital Clock settings and choose 13 pt. This is a local preference.
-
-## Dolphin preview
-
-[Build and launch Dolphin with native KWin blur](Dolphin/README.md). This optional experiment runs independently of the Plasma style.
-
-## KWin window decoration
-
-[Install Órbita Glass Dark for Aurorae](KWin/README.md) to match the Dolphin preview.
-
-## System Settings and global theme
-
-[System Settings](SystemSettings/README.md) and [the personal global theme](Global/README.md) include the optional KDE menu integration. Application Style remains a design concept.
+![Design concept for the dark launcher and floating panel](Launcher-Dark.png)

@@ -4,17 +4,23 @@ import os,re,shutil,subprocess
 base=Path(os.environ.get('XDG_DATA_HOME') or Path.home()/'.local/share')
 apps=base/'applications'
 root=base/'orbita-glass'
+apps.mkdir(parents=True,exist_ok=True)
+root.mkdir(parents=True,exist_ok=True)
 marker='X-Orbita-Managed=true'
 entries=['org.kde.dolphin.desktop','systemsettings.desktop','kdesystemsettings.desktop']
 for entry in entries:
     dest=apps/entry
     if dest.exists() and marker not in dest.read_text().splitlines():
         raise SystemExit(f'Existing custom launcher left untouched: {dest}')
-for folder in ['settings','dolphin']:
-    assert (root/folder/'glass.so').is_file()
+for file in ['live.so','dolphin/glass.qss']:
+    if not (root/file).is_file():
+        raise SystemExit(f'Missing Live component: {file}')
 shutil.copy2(Path(__file__).with_name('launch'),root/'launch')
 for entry in entries:
-    text=(Path('/usr/share/applications')/entry).read_text()
+    src=Path('/usr/share/applications')/entry
+    if not src.is_file():
+        continue
+    text=src.read_text()
     text=text.replace('[Desktop Entry]','[Desktop Entry]\n'+marker,1)
     text=re.sub(r'^Exec=(dolphin|systemsettings)(?= |$)',lambda m:f'Exec="{root}/launch" {m[1]}',text,flags=re.M)
     dest=apps/entry
