@@ -7,3 +7,5 @@ The managed desktop entries load the library into Dolphin and System Settings on
 The motion service discovers panels containing the Glass Divider. It only enables the dividers, Kickoff scaling and task highlights for Órbita. The clock preference is saved on entry and restored on exit. The desktop layout and pinned applications stay in place.
 
 Application Style reloads widget previews after palette and style changes. The selected tile follows external theme changes when no edits or removals are pending. Some Qt Quick controls can retain their initial styling until the application restarts. Recheck internal item names and Qt compatibility after Plasma upgrades.
+
+The [session integration](../Session/README.md) styles the native lock and exit views while the global theme is selected. Read the upgrade and removal notes before deployment.

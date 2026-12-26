@@ -1,6 +1,9 @@
 #!/bin/bash
 set -eu
 source "$(dirname "$0")/dbus.sh"
+if [[ -f $(dirname "$0")/Session/sync.py ]]; then
+    python3 "$(dirname "$0")/Session/sync.py" || echo "Session styling unavailable" >&2
+fi
 flag="$XDG_RUNTIME_DIR/orbita-glass-wobbly"
 bash "$(dirname "$0")/panel.sh"
 effect() { "$q" org.kde.KWin /Effects "org.kde.kwin.Effects.$1" wobblywindows; }
