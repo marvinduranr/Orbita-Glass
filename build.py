@@ -68,7 +68,8 @@ def svg(name,*parts):
 for folder,a in [('',.69),('translucent/',.59),('opaque/',1),('solid/',1)]:
  for panel in [True,False]:
   r,m=(16,6) if panel else (22,18)
-  parts=[frame(p,r,m,'#173544' if panel else '#192939',a,'#362858') for p in (['','thick-'] if panel else [''])]
+  alpha=a if panel or a==1 else (.75 if folder else .8)
+  parts=[frame(p,r,m,'#173544' if panel else '#192939',alpha,'#362858') for p in (['','thick-'] if panel else [''])]
   svg(folder+('widgets/panel-background' if panel else 'dialogs/background'),*parts,frame('mask-',r,m,'#000000',1))
 for name,states in [('viewitem',['normal','hover','selected','selected+hover','section']),('listitem',['normal','hover','pressed','section'])]:
  svg('widgets/'+name,*[frame(k+'-',11,4,{'attention':'#ffac83','focus':'#73dcd0','progress':'#90c8ff'}.get(k,'#c1acff'),dict(normal=0.001,section=.04,minimized=.04,hover=.17,focus=.23).get(k,.32)) for k in states])
@@ -114,3 +115,18 @@ svg('widgets/scrollbar','<rect id="hint-scrollbar-size" width="10" height="10"/>
     thumb('sunken-slider-','#78e6d6',1,2),
     frame('background-vertical-',2,2,'#c6baff',.025),
     frame('background-horizontal-',2,2,'#c6baff',.025))
+
+# Shared popup controls for the calendar, system tray and notifications.
+svg('widgets/plasmoidheading',
+    frame('header-',6,6,'#111933',0),
+    frame('footer-',6,6,'#111933',0))
+svg('widgets/line',
+    '<rect id="horizontal-line" width="32" height="1" fill="#cec4ff" fill-opacity=".22"/>',
+    '<rect id="vertical-line" width="1" height="32" fill="#cec4ff" fill-opacity=".22"/>')
+svg('widgets/tabbar',*[frame(side+'-active-tab-',8,4,'#beaaff',.22)
+                       for side in ('north','south','west','east')])
+svg('widgets/calendar','<circle id="event" cx="8" cy="8" r="6" fill="#78e6d6"/>')
+for folder in ('','translucent/','opaque/','solid/'):
+ svg(folder+'widgets/tooltip',
+     frame('',12,9,'#192939',1 if folder in ('opaque/','solid/') else .91,'#362858'),
+     frame('mask-',12,9,'#000000',1))
