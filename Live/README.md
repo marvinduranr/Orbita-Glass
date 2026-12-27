@@ -15,3 +15,11 @@ The [session integration](../Session/README.md) styles the native lock and exit 
 Live loads Órbita Glass Motion for the global theme and releases it on theme exit. The helper requests KWin blur for normal Dolphin and System Settings windows during interactive moves and resizes, including a 700 ms settling interval. It leaves Wobbly Windows and other user effects unchanged. An explicit setting for the helper in KWin takes priority over automatic management.
 
 Keep Blur enabled for glass surfaces. If using Translucency, set moving window opacity to 100% to avoid fading the entire window, including text. Large deformations can expose a narrow unblurred edge because the blur region follows the window frame. Custom spring durations and third-party effects may require separate testing.
+
+### Animation compatibility on KWin 6.8.4
+
+The helper also covers maximize and fullscreen transitions. It renews the blur request if a concurrent animation drops it and preserves a pre-existing request on completion. Minimize and restore animations manage their own blur. Forcing the original rectangular region during Magic Lamp leaves a visible patch behind the curved window. Some background detail can show through during that deformation.
+
+Local tests used a striped background, Dolphin with Magic Lamp and Translucency (MoveResize at 100), and System Settings with Squash. Both applications were tested entering and leaving fullscreen and maximized states. Other fullscreen effects, third-party animations and alternative opacity settings remain unverified.
+
+Run `node KWin/motion-test.cjs` from the repository root to check blur ownership, interrupted animations and window filtering with mocked KWin signals.

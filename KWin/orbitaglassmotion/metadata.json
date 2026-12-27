@@ -3,12 +3,12 @@
     "KPlugin": {
         "Id": "orbitaglassmotion",
         "Name": "Órbita Glass Motion",
-        "Description": "Keep blur behind Dolphin and System Settings while moving windows",
+        "Description": "Keep blur behind Dolphin and System Settings during movement, maximization and fullscreen transitions",
         "Category": "Appearance",
         "Icon": "preferences-system-windows-effect-wobblywindows",
         "Authors": [{"Name": "MarvinNation"}],
         "EnabledByDefault": false,
-        "Version": "0.1"
+        "Version": "0.2"
     },
     "X-Plasma-API": "javascript"
 }
