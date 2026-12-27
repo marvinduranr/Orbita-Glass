@@ -2,9 +2,13 @@
 
 A Plasma 6 desktop theme by MarvinNation, tested on Bazzite with Plasma 6.8. It combines midnight blue surfaces, lavender controls and mint progress bars.
 
-## Global Theme 1.0.0 RC2
+## Global Theme 1.0.1
 
-Glass Divider is optional in this release candidate. The supplied layout uses two fixed panel spacers when the widget is unavailable. See the user guide to install the widget before applying the layout if you prefer lavender lines.
+[Download from KDE Store](https://store.kde.org/p/2385536/)
+
+Version 1.0.1 fixes the full-screen preview in System Settings. It now shows the launcher and panel over Marea.
+
+Glass Divider is optional in this release. The supplied layout uses two fixed panel spacers when the widget is unavailable. See the user guide to install the widget before applying the layout if you prefer lavender lines.
 
 [Installation, backup and removal](Store/INSTALL.md) · [Credits and licenses](Store/CREDITS.md) · [Gallery](Store/screenshots/) · [Build and test](Store/README.md)
 

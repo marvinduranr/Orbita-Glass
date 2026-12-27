@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 stage=$(mktemp -d /tmp/orbita-qa.XXXXXXXX)
 trap 'rm -rf -- "$stage"' EXIT
 if [[ ${1:-} == --live ]]; then
-    python3 ../build.py rc "$stage/packages"
+    python3 ../build.py release "$stage/packages"
     cp cycle.sh ../layout.py "$stage/packages/"
     chmod 755 "$stage" "$stage/packages"
     chmod 644 "$stage/packages/"{*.tar.gz,*.sha256,layout.py,cycle.sh}

@@ -1,4 +1,4 @@
-# Órbita Glass Dark 1.0.0 RC2
+# Órbita Glass Dark 1.0.1
 
 Design, integration and testing by MarvinNation with AI-assisted development and artwork. [Source](https://github.com/marvinduranr/Orbita-Glass).
 

@@ -1,6 +1,6 @@
-# Installing and removing Órbita Glass Dark 1.0.0 RC2
+# Installing and removing Órbita Glass Dark 1.0.1
 
-This release candidate targets KDE Plasma 6 on Linux. Testing uses Bazzite with Plasma 6.8. You need Breeze, Aurorae, KPackage 6 and network access to KDE Store. Keep KWin Blur enabled for translucent panels. The global archive requests six required downloads listed in CREDITS.md. The optional Union style and Apps preview are separate.
+This release targets KDE Plasma 6 on Linux. Testing uses Bazzite with Plasma 6.8. You need Breeze, Aurorae, KPackage 6 and network access to KDE Store. Keep KWin Blur enabled for translucent panels. The global archive requests six required downloads listed in CREDITS.md. The optional Union style and Apps preview are separate.
 
 ## Optional panel dividers
 
@@ -20,15 +20,15 @@ For a layout backup, download [layout.py](https://github.com/marvinduranr/Orbita
 
 This saves the Plasma desktop and panel configuration and the previous theme ID. Keep your original wallpaper files and any separate widget packages. Recovery requires Python 3, systemd user services and Qt 6 D-Bus tools.
 
-## Install the candidate
+## Install the global theme
 
 Open a terminal in the download folder with both the archive and its matching checksum. Run as your desktop user without sudo. Use the named release asset, not GitHub's source archive.
 
-    sha256sum -c Orbita-Glass-Dark-1.0.0-rc.2.tar.gz.sha256 && kpackagetool6 -t Plasma/LookAndFeel -i ./Orbita-Glass-Dark-1.0.0-rc.2.tar.gz
+    sha256sum -c Orbita-Glass-Dark-1.0.1.tar.gz.sha256 && kpackagetool6 -t Plasma/LookAndFeel -i ./Orbita-Glass-Dark-1.0.1.tar.gz
 
 If a previous build already uses the same ID, switch away and remove it using its original installation method first. If KDE reports a missing dependency, stop before applying. Check the corresponding component in Plasma's Get New dialog. A browser download alone does not confirm that KDE can install the package. Some components may remain installed after an interrupted attempt.
 
-After successful installation, open System Settings → Colors & Themes → Global Theme, select Órbita Glass Dark and choose the options described above. Leave layout unchecked if unsure. The Store edition uses Breeze controls. Check the panel and test Alt+Tab. Once the stable version is published, users can instead install it through Get New Global Themes.
+After successful installation, open System Settings → Colors & Themes → Global Theme, select Órbita Glass Dark and choose the options described above. Leave layout unchecked if unsure. The Store edition uses Breeze controls. Check the panel and test Alt+Tab. After publication, users can also install it through Get New Global Themes.
 
 ## Optional application styling
 
@@ -44,7 +44,7 @@ For glass in native Dolphin and System Settings, follow the [Apps preview guide]
 
        python3 layout.py restore "$HOME/Orbita-before"
 
-4. For the candidate installed using KPackage, run the following command. For a Store installation use the installed items in Get New Global Themes instead.
+4. For the package installed using KPackage, run the following command. For a Store installation use the installed items in Get New Global Themes instead.
 
        kpackagetool6 -t Plasma/LookAndFeel -r com.marvinnation.orbitaglass.desktop
 
