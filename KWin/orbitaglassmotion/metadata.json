@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Id": "orbitaglassmotion",
+        "Name": "Órbita Glass Motion",
+        "Description": "Keep blur behind Dolphin and System Settings while moving windows",
+        "Category": "Appearance",
+        "Icon": "preferences-system-windows-effect-wobblywindows",
+        "Authors": [{"Name": "MarvinNation"}],
+        "EnabledByDefault": false,
+        "Version": "0.1"
+    },
+    "X-Plasma-API": "javascript"
+}

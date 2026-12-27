@@ -24,7 +24,7 @@ The installer writes to the current user's data directories and sets the Union s
 
 ## Optional Live integration
 
-[Live](Live/README.md) provides application blur and dynamic switching on supported x86-64 desktops. It manages only panels where you have placed a Glass Divider. On those panels it adjusts the clock and adds Kickoff and task highlights while the theme is active. It also temporarily disables Wobbly Windows to avoid blur artifacts.
+[Live](Live/README.md) provides application blur and dynamic switching on supported x86-64 desktops. It manages only panels where you have placed a Glass Divider. On those panels it adjusts the clock and adds Kickoff and task highlights while the theme is active. Órbita Glass Motion keeps blur during interactive moves and resizes in Dolphin and System Settings while respecting the Wobbly Windows setting.
 
 The [Dolphin](Dolphin/) and [Settings](SystemSettings/) preview launchers are separate development tools. They are not required for Live.
 

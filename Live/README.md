@@ -9,3 +9,9 @@ The motion service discovers panels containing the Glass Divider. It only enable
 Application Style reloads widget previews after palette and style changes. The selected tile follows external theme changes when no edits or removals are pending. Some Qt Quick controls can retain their initial styling until the application restarts. Recheck internal item names and Qt compatibility after Plasma upgrades.
 
 The [session integration](../Session/README.md) styles the native lock and exit views while the global theme is selected. Read the upgrade and removal notes before deployment.
+
+## Desktop effects
+
+Live loads Órbita Glass Motion for the global theme and releases it on theme exit. The helper requests KWin blur for normal Dolphin and System Settings windows during interactive moves and resizes, including a 700 ms settling interval. It leaves Wobbly Windows and other user effects unchanged. An explicit setting for the helper in KWin takes priority over automatic management.
+
+Keep Blur enabled for glass surfaces. If using Translucency, set moving window opacity to 100% to avoid fading the entire window, including text. Large deformations can expose a narrow unblurred edge because the blur region follows the window frame. Custom spring durations and third-party effects may require separate testing.
