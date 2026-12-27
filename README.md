@@ -1,6 +1,8 @@
 # Órbita Glass Dark
 
 A Plasma 6 desktop theme by MarvinNation, tested on Bazzite with Plasma 6.8. It combines midnight blue surfaces, lavender controls and mint progress bars.
+[View the six components in Plasma](Store/screenshots/)
+
 
 ## Install
 
