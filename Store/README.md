@@ -2,6 +2,15 @@
 
 The Store edition uses Breeze widgets with the Órbita color scheme. The included Aurora splash, Plasma style, Aurorae decoration, task switcher, Órbita Libre icons, Glass Divider and Marea desktop do not require Union or a background service. Union controls, the other three wallpapers, application blur and session customizations are separate from this edition.
 
+## Release candidate 1.0.0-rc.1
+
+See the [user guide](INSTALL.md) and [component license map](CREDITS.md). Run these commands from a clean checkout on Bazzite with Python 3 and the Breeze Dark color scheme. Use a new output directory.
+
+    python3 Store/build.py rc /tmp/orbita-rc1
+    (cd /tmp/orbita-rc1 && sha256sum -c *.sha256)
+
+The global archive contains its own installation guide, credits, Aurora notices and license texts. The six component archives alongside it are separate uploads. KDE fetches the seven dependencies by ID from products.json. The Union Application Style and Apps preview stay optional.
+
 ## Prepare the release
 
 Run `python3 Store/build.py components /tmp/orbita-components` from the project root. Use a new output directory. This needs the system Breeze Dark color scheme and Python 3. Review licensing and credits before distributing.
@@ -15,21 +24,7 @@ Run `python3 Store/build.py components /tmp/orbita-components` from the project 
 | plasmoids.tar.gz | Plasma 6 Widget | plasmoids |
 | wallpaper.tar.gz | Marea wallpaper package | wallpaper |
 
-Publish one product per component. Put its numeric product ID in products.json. The existing Órbita Libre product is 2384935. Verify each product offers the intended archive as its default download. Run `python3 Store/build.py release /tmp/orbita-release` to build the global archive with KPackage dependencies. Upload only the global archive under Global Themes (Plasma 6). Never upload TEST-ONLY.tar.gz. Do a final online test through Get New Global Themes with all live IDs before announcing the release.
-
-## Install and remove
-
-Once published, install from System Settings → Global Theme → Get New. Allow dependency downloads. Appearance settings keeps your current layout. Desktop and window layout replaces panels and widgets. To recover your existing layout later, save it before applying the full layout.
-
-Optional backup from the repository:
-
-    python3 Store/layout.py backup "$HOME/Orbita-before"
-
-To uninstall, first select your previous global theme with appearance only. If you replaced the desktop layout, restore your own trusted backup from this computer. This replaces the Plasma panel and desktop configuration, including later edits, and restarts Plasma Shell. The utility keeps a safety copy under XDG_STATE_HOME/orbita-glass. It does not restore unrelated preferences or deleted wallpaper files.
-
-    python3 Store/layout.py restore "$HOME/Orbita-before"
-
-Remove Órbita Glass Dark from the installed items in Get New Global Themes. KDE manages the global package. Independently installed dependencies remain available to other themes. Remove unwanted components through their own Get New sections only after switching away from them and removing any references in the layout. These steps apply to the Store edition. They do not uninstall the separate Live service or the local installer.
+Keep the published IDs in products.json in sync with the component listings. The existing Órbita Libre product is 2384935. Verify each product offers the intended archive as its default download. After the live candidate test passes, run `python3 Store/build.py release /tmp/orbita-release` to build the global archive with KPackage dependencies. Upload only the global archive under Global Themes (Plasma 6). Never upload TEST-ONLY.tar.gz. Do a final online test through Get New Global Themes with all live IDs before announcing the release.
 
 ## Isolated test
 

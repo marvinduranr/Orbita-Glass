@@ -1,5 +1,5 @@
 """Build KNewStuff components and a Plasma 6 global theme."""
-import argparse, json, shutil, subprocess, sys, tarfile, tempfile
+import argparse, gzip, hashlib, json, shutil, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
@@ -14,19 +14,25 @@ parts = {
     'wallpaper': 'Wallpapers/OrbitaGlassMarea',
 }
 def archive(source, output):
-    with tarfile.open(output, 'w:gz') as tar:
+    def normalize(info):
+        info.uid = info.gid = info.mtime = 0
+        info.uname = info.gname = ''
+        info.mode = 0o755 if info.isdir() else 0o644
+        return info
+
+    with output.open('wb') as raw, gzip.GzipFile(filename='', fileobj=raw, mode='wb', mtime=0) as stream, tarfile.open(fileobj=stream, mode='w') as tar:
         for item in [source, *sorted(source.rglob('*'))]:
             if item.is_symlink() or not (item.is_dir() or item.is_file()):
                 raise ValueError(item)
             if not item.is_relative_to(source.parent) or item.name.startswith('.'):
                 raise ValueError(item)
-            tar.add(item, arcname=item.relative_to(source.parent), recursive=False)
+            tar.add(item, arcname=item.relative_to(source.parent), recursive=False, filter=normalize)
 
 def build(out, mode, catalog):
     ids = json.loads(catalog.read_text())
     if set(ids) != {'icons', *parts} or ids['icons'] != 2384935:
         raise SystemExit('Check product keys and the public Órbita Libre ID.')
-    if mode == 'release':
+    if mode in ('release', 'rc'):
         missing = [k for k,v in ids.items() if type(v) is not int or v <= 0]
         if missing:
             raise SystemExit('Missing KDE Store IDs: '+', '.join(missing))
@@ -66,10 +72,20 @@ def build(out, mode, catalog):
             ids.update({name:900000000+i for i,name in enumerate(parts)})
         staged = tmp/theme
         shutil.copytree(root/'Global'/theme,staged)
+        for doc in ('CREDITS.md', 'INSTALL.md'):
+            text = (here/doc).read_text()
+            if mode == 'release':
+                text = text.replace('1.0.0 RC1', '1.0.0').replace('1.0.0-rc.1', '1.0.0')
+            (staged/doc).write_text(text)
+        (staged/'LICENSES').mkdir()
+        for notice in ('MIT.txt', 'CC-BY-4.0.txt', 'GPL-3.0-only.txt', 'Aurora-CREDITS.md'):
+            shutil.copy2(here/'branding'/notice, staged/'LICENSES'/notice)
         meta = staged/'metadata.json'
         data = json.loads(meta.read_text())
         data['X-KPackage-Dependencies'] = [f'kns://{k}.knsrc/api.kde-look.org/{v}' for k,v in ids.items()]
-        data['KPlugin']['Version'] = '1.0.0'
+        version = '1.0.0-rc.1' if mode in ('rc', 'test') else '1.0.0'
+        data['KPlugin']['Version'] = version
+        data['KPlugin']['Website'] = 'https://github.com/marvinduranr/Orbita-Glass'
         meta.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
         defaults = staged/'contents/defaults'
         text = defaults.read_text()
@@ -77,11 +93,15 @@ def build(out, mode, catalog):
         if old not in text:
             raise ValueError('Unexpected global defaults')
         defaults.write_text(text.replace(old,'widgetStyle=Breeze'))
-        archive(staged,out/('TEST-ONLY.tar.gz' if mode=='test' else 'Orbita-Glass-Dark-1.0.0.tar.gz'))
+        package = out/('TEST-ONLY.tar.gz' if mode=='test' else f'Orbita-Glass-Dark-{version}.tar.gz')
+        archive(staged, package)
+        if mode != 'test':
+            checksum = hashlib.sha256(package.read_bytes()).hexdigest()
+            (out/(package.name+'.sha256')).write_text(f'{checksum}  {package.name}\n')
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('mode',choices=['components','test','release'])
+    parser.add_argument('mode',choices=['components','test','rc','release'])
     parser.add_argument('output',type=Path)
     args=parser.parse_args()
     build(args.output,args.mode,here/'products.json')

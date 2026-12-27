@@ -1,14 +1,22 @@
 # Órbita Glass Dark
 
 A Plasma 6 desktop theme by MarvinNation, tested on Bazzite with Plasma 6.8. It combines midnight blue surfaces, lavender controls and mint progress bars.
-[View the six components in Plasma](Store/screenshots/)
 
+## Global Theme 1.0.0 RC1
 
-[Download the standalone Application Style for KDE Union](https://github.com/marvinduranr/Orbita-Glass/releases/download/union-v0.1.0/orbitaglassdark.unionstyle) · [Install From File instructions](ApplicationStyle/README.md)
+**Testing status** — The online installation currently stops at the Glass Divider download (KDE Store ID 2385475). The global theme is still a release candidate. Wait for the full online test to pass before using it on your main desktop.
 
-## KDE Store edition and optional app glass
+[Installation, backup and removal](Store/INSTALL.md) · [Credits and licenses](Store/CREDITS.md) · [Gallery](Store/screenshots/) · [Build and test](Store/README.md)
 
-The Store edition uses Breeze application controls. For the Union application style and glass in native Dolphin and System Settings, install the Store global theme first, then [download the Apps preview](https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.0) and follow the [installation and removal guide](Companion/README.md). The preview targets Bazzite 45 x86-64. Choose **Órbita Glass Dark — Apps** with **Appearance settings** only to keep your panels. Do not combine this add-on with the development Live installer.
+![Plasma launcher with the Marea wallpaper](Store/screenshots/plasma-themes.png)
+
+Select **Appearance settings** alone to keep your panel layout. Selecting **Desktop and window layout** replaces desktops, panels and widgets. Back up first if you want to try the floating 56 px layout with Marea.
+
+### Choose your application style
+
+- **Store edition** uses Breeze application controls. KWin handles panel and menu blur. The global archive includes the Aurora splash and requests seven dependencies listed in [Credits](Store/CREDITS.md).
+- **Rounded controls without a terminal** — Get the [standalone Application Style on OpenDesktop](https://www.opendesktop.org/p/2385478/) or [download the Union file](https://github.com/marvinduranr/Orbita-Glass/releases/download/union-v0.1.0/orbitaglassdark.unionstyle). Follow the [Install From File instructions](ApplicationStyle/README.md). Requires KDE Union.
+- **Glass inside Dolphin and System Settings** requires the [Apps preview](https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.0) for native applications on Bazzite 45 x86-64 with Plasma 6.8 and KDE Union. It includes its own controls. Install the Store edition first, then follow the [Apps guide](Companion/README.md). Do not combine it with the development Live installer.
 
 ## Local development install
 
