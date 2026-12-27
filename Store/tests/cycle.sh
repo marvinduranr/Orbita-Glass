@@ -1,13 +1,18 @@
 #!/bin/bash
 set -eu
 test -f "$HOME/.orbita-disposable" || exit 2
-export KPACKAGE_DEP_RESOLVERS_PATH=$(dirname "$0")
+packages=$(dirname "$0")
 theme=com.marvinnation.orbitaglass.desktop
 test ! -e "$XDG_DATA_HOME"
 test "$HOME" != "/" && [[ "$HOME" == /tmp/orbita-user.* ]]
-timeout 60 kpackagetool6 -t Plasma/LookAndFeel -i "$KPACKAGE_DEP_RESOLVERS_PATH/TEST-ONLY.tar.gz"
-cat resolved
-test "$(sort -u resolved | wc -l)" = 7
+if [[ ${1:-} == --live ]]; then
+    timeout 240 kpackagetool6 -t Plasma/LookAndFeel -i "$packages/Orbita-Glass-Dark-1.0.0.tar.gz"
+else
+    export KPACKAGE_DEP_RESOLVERS_PATH="$packages"
+    timeout 60 kpackagetool6 -t Plasma/LookAndFeel -i "$packages/TEST-ONLY.tar.gz"
+    cat resolved
+    test "$(sort -u resolved | wc -l)" = 7
+fi
 for path in icons/Orbita-Libre/index.theme plasma/desktoptheme/OrbitaGlassDark/metadata.json kwin/tabbox/orbitaglassdark/metadata.json plasma/plasmoids/com.marvinnation.glassdivider/metadata.json aurorae/themes/OrbitaGlassDark/decoration.svg color-schemes/OrbitaGlassDark.colors wallpapers/OrbitaGlassMarea/contents/images/3840x2160.png; do
  test -s "$XDG_DATA_HOME/$path" || { echo "Missing $path"; exit 1; }
 done
@@ -25,7 +30,7 @@ inspect() {
 }
 plasma-apply-lookandfeel -k -a org.kde.breezedark.desktop
 sleep 2
-python3 "$KPACKAGE_DEP_RESOLVERS_PATH/layout.py" backup previous
+python3 "$packages/layout.py" backup previous
 inspect >before
 plasma-apply-lookandfeel -k -a "$theme"
 sleep 3
@@ -47,7 +52,7 @@ kpackagetool6 -t Plasma/LookAndFeel -r "$theme"
 test ! -e "$XDG_DATA_HOME/plasma/look-and-feel/$theme"
 test -s "$XDG_DATA_HOME/icons/Orbita-Libre/index.theme"
 kill "$pl"; wait "$pl" || true
-python3 "$KPACKAGE_DEP_RESOLVERS_PATH/layout.py" restore previous --offline
+python3 "$packages/layout.py" restore previous --offline
 plasmashell --no-respawn >shell.log 2>&1 & pl=$!
 sleep 5
 inspect >restored; cat restored; diff before restored
