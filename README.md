@@ -7,7 +7,7 @@ A Plasma 6 desktop theme by MarvinNation, tested on Bazzite with Plasma 6.8. It 
 1. Install [Órbita Libre](https://www.opendesktop.org/p/2384935/) using the public theme ID `Orbita-Libre`.
 2. Check that KDE Union, the Breeze Union style, Breeze Dark colors, Aurorae, Python 3 and kwriteconfig6 are available.
 3. Run `./install.sh` from this repository.
-4. Select **Órbita Glass Dark** under System Settings → Global Theme. Choose the appearance settings. Existing desktop layouts are preserved.
+4. Select **Órbita Glass Dark** under System Settings → Global Theme. Select **Appearance settings** alone to keep your existing layout. Selecting **Desktop and window layout** replaces desktops, panels and widgets with the [official layout](Global/README.md).
 
 The installer writes to the current user's data directories and sets the Union style ID in KDE defaults. It does not install compiled code or restart the desktop.
 
@@ -24,7 +24,7 @@ The installer writes to the current user's data directories and sets the Union s
 
 ## Optional Live integration
 
-[Live](Live/README.md) provides application blur and dynamic switching on supported x86-64 desktops. It manages only panels where you have placed a Glass Divider. On those panels it adjusts the clock and adds Kickoff and task highlights while the theme is active. Órbita Glass Motion keeps blur during interactive moves and resizes in Dolphin and System Settings while respecting the Wobbly Windows setting.
+[Live](Live/README.md) provides application blur and dynamic switching on supported x86-64 desktops. It manages only panels where you have placed a Glass Divider. On those panels it adds Kickoff and task highlights while the theme is active. Órbita Glass Motion keeps blur during interactive moves and resizes in Dolphin and System Settings while respecting the Wobbly Windows setting.
 
 The [Dolphin](Dolphin/) and [Settings](SystemSettings/) preview launchers are separate development tools. They are not required for Live.
 

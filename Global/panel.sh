@@ -16,21 +16,5 @@ for(var n=0;n<list.length;n++){
    item.writeConfig('glassEnabled',enabled);
    primary=false;
   }
-  if(item.type==='org.kde.plasma.digitalclock'){
-   item.currentConfigGroup=['Appearance'];
-   var saved=new ConfigFile('orbitaglassrc','Clock'+item.id);
-   var managed=String(saved.readEntry('Managed','no'))==='yes';
-   if(enabled && !managed){
-    saved.writeEntry('Auto',String(item.readConfig('autoFontAndSize',true)));
-    saved.writeEntry('Size',String(item.readConfig('fontSize',13)));
-    saved.writeEntry('Managed','yes');
-    item.writeConfig('fontSize',13);
-    item.writeConfig('autoFontAndSize',false);
-   } else if(!enabled && managed) {
-    item.writeConfig('fontSize',Number(saved.readEntry('Size',13)));
-    item.writeConfig('autoFontAndSize',String(saved.readEntry('Auto','true'))==='true');
-    saved.writeEntry('Managed','no');
-   }
-  }
  }
 }"

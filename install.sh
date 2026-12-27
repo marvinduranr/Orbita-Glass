@@ -9,6 +9,8 @@ if [[ ! -f "$data/icons/Orbita-Libre/index.theme" && ! -f /usr/share/icons/Orbit
  exit 1
 fi
 ApplicationStyle/install.sh
+mkdir -p "$data/plasma/plasmoids"
+cp -R com.marvinnation.glassdivider "$data/plasma/plasmoids/"
 mkdir -p "$data/wallpapers"
 cp -R Wallpapers/OrbitaGlass* "$data/wallpapers/"
 mkdir -p "$data/kwin/tabbox"

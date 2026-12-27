@@ -4,7 +4,7 @@ Build with GCC C++20 and Qt 6 Widgets, Quick, QuickWidgets and QML development h
 
 The managed desktop entries load the library into Dolphin and System Settings only. Reopen old instances once after installation. The library reserves an alpha channel at startup and watches kdeglobals for changes to KDE/LookAndFeelPackage. It restores the prior stylesheet, masks, Quick clear colors and QML bindings when switching away. Direct binary launches and existing processes that predate installation bypass the library.
 
-The motion service discovers panels containing the Glass Divider. It only enables the dividers, Kickoff scaling and task highlights for Órbita. The clock preference is saved on entry and restored on exit. The desktop layout and pinned applications stay in place.
+The motion service discovers panels containing the Glass Divider. It only enables the dividers, Kickoff scaling and task highlights for Órbita. Clock size is set only when creating the official layout. The desktop layout and pinned applications stay in place.
 
 Application Style reloads widget previews after palette and style changes. The selected tile follows external theme changes when no edits or removals are pending. Some Qt Quick controls can retain their initial styling until the application restarts. Recheck internal item names and Qt compatibility after Plasma upgrades.
 
