@@ -39,6 +39,26 @@ def build(out, mode, catalog):
         subprocess.run([sys.executable,root/'ApplicationStyle/build.py','--colors-only',tmp],check=True)
         for provider, path in parts.items():
             src = tmp/'color-schemes'/path if provider == 'colorschemes' else root/path
+            notices = here/'branding'
+            if provider == 'colorschemes':
+                scheme = src.read_text()
+                if '# SPDX-License-Identifier: LGPL-2.0-or-later' not in scheme:
+                    raise ValueError('Review upstream Breeze Dark licensing')
+                license_text = (notices/'LGPL-2.0-or-later.txt').read_text()
+                src.write_text('# Modified by MarvinNation in 2026 from KDE Breeze Dark. AI-assisted development.\n'
+                               '# https://github.com/marvinduranr/Orbita-Glass\n' + scheme
+                               + '\n' + ''.join('# ' + line + '\n' for line in license_text.splitlines()))
+            else:
+                if any(f.is_symlink() for f in src.rglob('*')):
+                    raise ValueError(src)
+                src = Path(shutil.copytree(src, tmp/provider/src.name))
+                license_id = 'MIT' if provider in ('kwinswitcher', 'plasmoids') else 'CC-BY-4.0'
+                meta = src/'metadata.json'
+                data = json.loads(meta.read_text())
+                data['KPlugin'].update(License=license_id, Authors=[{'Name':'MarvinNation'}])
+                meta.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
+                shutil.copyfile(notices/(license_id+'.txt'), src/'LICENSE.txt')
+                (src/'AUTHORS.txt').write_text(data['KPlugin']['Name']+' by MarvinNation. AI-assisted development.\nhttps://github.com/marvinduranr/Orbita-Glass\n')
             archive(src,out/(provider+'.tar.gz'))
         if mode == 'components':
             return
