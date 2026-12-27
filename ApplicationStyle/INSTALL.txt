@@ -1,0 +1,17 @@
+Órbita Glass Dark — Application Style for KDE Union
+
+1. Download orbitaglassdark.unionstyle. Keep the file intact.
+2. Open System Settings → Colors & Themes → Application Style.
+3. Click Install From File and select orbitaglassdark.unionstyle.
+4. Select Órbita Glass Dark in the style list and click Apply.
+5. Reopen Application Style to confirm the selection. If Breeze (Union) is selected, choose Órbita Glass Dark again and click Apply.
+
+Tested with KDE Plasma 6.8.4 on Bazzite. Requires KDE Union. The controls follow the current color scheme. For the lavender and mint palette, apply the Órbita Glass Dark Color Scheme first.
+https://www.opendesktop.org/p/2385472/
+
+This style is for application controls. Native Dolphin and System Settings window transparency requires the separate Apps preview, which includes its own copy of the style and requires the Store global theme.
+https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.0
+
+To remove this standalone style, select a different application style and apply it, then use the trash button on Órbita Glass Dark.
+
+MarvinNation. Based on Breeze for KDE Union by Arjen Hiemstra and Akseli Lahtinen. BSD-2-Clause notice included.

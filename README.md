@@ -4,6 +4,8 @@ A Plasma 6 desktop theme by MarvinNation, tested on Bazzite with Plasma 6.8. It 
 [View the six components in Plasma](Store/screenshots/)
 
 
+[Download the standalone Application Style for KDE Union](https://github.com/marvinduranr/Orbita-Glass/releases/download/union-v0.1.0/orbitaglassdark.unionstyle) · [Install From File instructions](ApplicationStyle/README.md)
+
 ## KDE Store edition and optional app glass
 
 The Store edition uses Breeze application controls. For the Union application style and glass in native Dolphin and System Settings, install the Store global theme first, then [download the Apps preview](https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.0) and follow the [installation and removal guide](Companion/README.md). The preview targets Bazzite 45 x86-64. Choose **Órbita Glass Dark — Apps** with **Appearance settings** only to keep your panels. Do not combine this add-on with the development Live installer.
