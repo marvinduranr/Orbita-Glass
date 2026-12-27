@@ -1,4 +1,4 @@
-# Órbita Glass Dark 1.0.0 RC1
+# Órbita Glass Dark 1.0.0 RC2
 
 Design, integration and testing by MarvinNation with AI-assisted development and artwork. [Source](https://github.com/marvinduranr/Orbita-Glass).
 
@@ -18,7 +18,7 @@ The package includes notices in `LICENSES/`. In the source repository these file
 | [Window Decoration](https://www.opendesktop.org/p/2385470/) | MarvinNation · CC BY 4.0 |
 | [Color Scheme](https://www.opendesktop.org/p/2385472/) | Adapted by MarvinNation from KDE Breeze Dark · LGPL-2.0-or-later |
 | [Task Switcher](https://www.opendesktop.org/p/2385473/) | MarvinNation · MIT |
-| [Glass Divider](https://www.opendesktop.org/p/2385475/) | MarvinNation · MIT |
+| [Glass Divider (optional)](https://www.opendesktop.org/p/2385475/) | MarvinNation · MIT |
 | [Marea](https://www.opendesktop.org/p/2385476/) | MarvinNation · CC BY 4.0 |
 | [Órbita Libre](https://www.opendesktop.org/p/2384935/) | MarvinNation and contributor djimn · CC BY 4.0 for original artwork. Third-party marks remain with their owners. |
 

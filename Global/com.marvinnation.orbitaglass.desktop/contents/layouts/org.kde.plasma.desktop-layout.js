@@ -14,7 +14,12 @@
     }
     function divider(primary) {
         const id = "com.marvinnation.glassdivider";
-        if (knownWidgetTypes.indexOf(id) < 0) return;
+        if (knownWidgetTypes.indexOf(id) < 0) {
+            const spacer = panel.addWidget("org.kde.plasma.panelspacer");
+            general(spacer, "expanding", false);
+            general(spacer, "length", 23);
+            return;
+        }
         const item = panel.addWidget(id);
         general(item, "primaryDivider", primary);
         general(item, "glassEnabled", true);

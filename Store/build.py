@@ -1,5 +1,5 @@
 """Build KNewStuff components and a Plasma 6 global theme."""
-import argparse, gzip, hashlib, json, shutil, subprocess, sys, tarfile, tempfile
+import argparse, gzip, hashlib, json, shutil, subprocess, sys, tarfile, tempfile, zipfile
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
@@ -33,7 +33,7 @@ def build(out, mode, catalog):
     if set(ids) != {'icons', *parts} or ids['icons'] != 2384935:
         raise SystemExit('Check product keys and the public Órbita Libre ID.')
     if mode in ('release', 'rc'):
-        missing = [k for k,v in ids.items() if type(v) is not int or v <= 0]
+        missing = [k for k,v in ids.items() if k != 'plasmoids' and (type(v) is not int or v <= 0)]
         if missing:
             raise SystemExit('Missing KDE Store IDs: '+', '.join(missing))
         if len(set(ids.values())) != len(ids):
@@ -66,6 +66,15 @@ def build(out, mode, catalog):
                 shutil.copyfile(notices/(license_id+'.txt'), src/'LICENSE.txt')
                 (src/'AUTHORS.txt').write_text(data['KPlugin']['Name']+' by MarvinNation. AI-assisted development.\nhttps://github.com/marvinduranr/Orbita-Glass\n')
             archive(src,out/(provider+'.tar.gz'))
+            if provider == 'plasmoids':
+                # KPackage reads metadata.json directly at the ZIP root.
+                target = out/('Orbita-Glass-Divider-'+data['KPlugin']['Version']+'.plasmoid')
+                with zipfile.ZipFile(target, 'w') as bundle:
+                    for file in sorted(src.rglob('*')):
+                        if file.is_file():
+                            item = zipfile.ZipInfo(file.relative_to(src).as_posix())
+                            item.external_attr = 0o100644 << 16
+                            bundle.writestr(item, file.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
         if mode == 'components':
             return
         if mode == 'test':
@@ -75,15 +84,15 @@ def build(out, mode, catalog):
         for doc in ('CREDITS.md', 'INSTALL.md'):
             text = (here/doc).read_text()
             if mode == 'release':
-                text = text.replace('1.0.0 RC1', '1.0.0').replace('1.0.0-rc.1', '1.0.0')
+                text = text.replace('1.0.0 RC2', '1.0.0').replace('1.0.0-rc.2', '1.0.0')
             (staged/doc).write_text(text)
         (staged/'LICENSES').mkdir()
         for notice in ('MIT.txt', 'CC-BY-4.0.txt', 'GPL-3.0-only.txt', 'Aurora-CREDITS.md'):
             shutil.copy2(here/'branding'/notice, staged/'LICENSES'/notice)
         meta = staged/'metadata.json'
         data = json.loads(meta.read_text())
-        data['X-KPackage-Dependencies'] = [f'kns://{k}.knsrc/api.kde-look.org/{v}' for k,v in ids.items()]
-        version = '1.0.0-rc.1' if mode in ('rc', 'test') else '1.0.0'
+        data['X-KPackage-Dependencies'] = [f'kns://{k}.knsrc/api.kde-look.org/{v}' for k,v in ids.items() if k != 'plasmoids']
+        version = '1.0.0-rc.2' if mode in ('rc', 'test') else '1.0.0'
         data['KPlugin']['Version'] = version
         data['KPlugin']['Website'] = 'https://github.com/marvinduranr/Orbita-Glass'
         meta.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')

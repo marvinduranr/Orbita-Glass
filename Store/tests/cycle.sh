@@ -6,21 +6,26 @@ theme=com.marvinnation.orbitaglass.desktop
 test ! -e "$XDG_DATA_HOME"
 test "$HOME" != "/" && [[ "$HOME" == /tmp/orbita-user.* ]]
 if [[ ${1:-} == --live ]]; then
-    (cd "$packages" && sha256sum -c Orbita-Glass-Dark-1.0.0-rc.1.tar.gz.sha256)
-    timeout 240 kpackagetool6 -t Plasma/LookAndFeel -i "$packages/Orbita-Glass-Dark-1.0.0-rc.1.tar.gz"
+    (cd "$packages" && sha256sum -c Orbita-Glass-Dark-1.0.0-rc.2.tar.gz.sha256)
+    test ! -e "$XDG_DATA_HOME/plasma/plasmoids/com.marvinnation.glassdivider"
+    timeout 240 kpackagetool6 -t Plasma/LookAndFeel -i "$packages/Orbita-Glass-Dark-1.0.0-rc.2.tar.gz"
 else
     export KPACKAGE_DEP_RESOLVERS_PATH="$packages"
     timeout 60 kpackagetool6 -t Plasma/LookAndFeel -i "$packages/TEST-ONLY.tar.gz"
     cat resolved
-    test "$(sort -u resolved | wc -l)" = 7
+    test "$(sort -u resolved | wc -l)" = 6
 fi
 for notice in INSTALL.md CREDITS.md LICENSES/{MIT.txt,CC-BY-4.0.txt,GPL-3.0-only.txt,Aurora-CREDITS.md}; do
  test -s "$XDG_DATA_HOME/plasma/look-and-feel/$theme/$notice"
 done
-for path in icons/Orbita-Libre/index.theme plasma/desktoptheme/OrbitaGlassDark/metadata.json kwin/tabbox/orbitaglassdark/metadata.json plasma/plasmoids/com.marvinnation.glassdivider/metadata.json aurorae/themes/OrbitaGlassDark/decoration.svg color-schemes/OrbitaGlassDark.colors wallpapers/OrbitaGlassMarea/contents/images/3840x2160.png; do
+for path in icons/Orbita-Libre/index.theme plasma/desktoptheme/OrbitaGlassDark/metadata.json kwin/tabbox/orbitaglassdark/metadata.json aurorae/themes/OrbitaGlassDark/decoration.svg color-schemes/OrbitaGlassDark.colors wallpapers/OrbitaGlassMarea/contents/images/3840x2160.png; do
  test -s "$XDG_DATA_HOME/$path" || { echo "Missing $path"; exit 1; }
 done
-set -eu
+expected=org.kde.plasma.panelspacer
+if [[ ${1:-} != --live ]]; then
+    kpackagetool6 -t Plasma/Applet -i "$packages"/Orbita-Glass-Divider-*.plasmoid
+    expected=com.marvinnation.glassdivider
+fi
 export QT_QPA_PLATFORM=wayland WAYLAND_DISPLAY=orbita-test XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 LIBGL_ALWAYS_SOFTWARE=1
 env -u WAYLAND_DISPLAY kwin_wayland --virtual --width 1920 --height 1080 --socket orbita-test >kwin.log 2>&1 &
 kw=$!
@@ -45,6 +50,12 @@ plasma-apply-lookandfeel -k -a "$theme" --resetLayout
 sleep 5
 inspect >layout
 cat layout
+qdbus-qt6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript 'panels().forEach(function(p){p.widgets().forEach(function(w){w.currentConfigGroup=["General"];print(w.type+" "+w.readConfig("length","-")+" "+w.readConfig("expanding","-"));});})' >widgets
+cat widgets
+test "$(grep -oF "$expected" widgets | wc -l)" = 2
+if [[ $expected == org.kde.plasma.panelspacer ]]; then
+    test "$(grep -oF "$expected 23 false" widgets | wc -l)" = 2
+fi
 cp .config/kdedefaults/kwinrc orbita-kwinrc
 cp .config/kdedefaults/kdeglobals orbita-kdeglobals
 cat .config/kdedefaults/{package,kdeglobals,kwinrc,plasmarc}

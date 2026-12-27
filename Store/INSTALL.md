@@ -1,6 +1,14 @@
-# Installing and removing Órbita Glass Dark 1.0.0 RC1
+# Installing and removing Órbita Glass Dark 1.0.0 RC2
 
-This release candidate targets KDE Plasma 6 on Linux. Testing uses Bazzite with Plasma 6.8. You need Breeze, Aurorae, KPackage 6 and network access to KDE Store. Keep KWin Blur enabled for translucent panels. The global archive requests seven downloads listed in CREDITS.md. The optional Union style and Apps preview are separate.
+This release candidate targets KDE Plasma 6 on Linux. Testing uses Bazzite with Plasma 6.8. You need Breeze, Aurorae, KPackage 6 and network access to KDE Store. Keep KWin Blur enabled for translucent panels. The global archive requests six required downloads listed in CREDITS.md. The optional Union style and Apps preview are separate.
+
+## Optional panel dividers
+
+Glass Divider is optional. Install it before selecting the desktop layout for two lavender divider lines. Otherwise Plasma uses two fixed 23 px panel spacers. You can replace them manually later in Edit Mode without resetting your layout. Appearance-only installation leaves your own panel untouched.
+
+If the [widget listing](https://www.opendesktop.org/p/2385475/) has no download, use the repository source. Open a terminal at the repository root and run the following as your desktop user.
+
+    kpackagetool6 -t Plasma/Applet -i ./com.marvinnation.glassdivider
 
 ## Before applying
 
@@ -16,7 +24,7 @@ This saves the Plasma desktop and panel configuration and the previous theme ID.
 
 Open a terminal in the download folder with both the archive and its matching checksum. Run as your desktop user without sudo. Use the named release asset, not GitHub's source archive.
 
-    sha256sum -c Orbita-Glass-Dark-1.0.0-rc.1.tar.gz.sha256 && kpackagetool6 -t Plasma/LookAndFeel -i ./Orbita-Glass-Dark-1.0.0-rc.1.tar.gz
+    sha256sum -c Orbita-Glass-Dark-1.0.0-rc.2.tar.gz.sha256 && kpackagetool6 -t Plasma/LookAndFeel -i ./Orbita-Glass-Dark-1.0.0-rc.2.tar.gz
 
 If a previous build already uses the same ID, switch away and remove it using its original installation method first. If KDE reports a missing dependency, stop before applying. Check the corresponding component in Plasma's Get New dialog. A browser download alone does not confirm that KDE can install the package. Some components may remain installed after an interrupted attempt.
 

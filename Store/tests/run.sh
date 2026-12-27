@@ -14,5 +14,5 @@ fi
 python3 ../build.py test "$stage/packages"
 cp knshandler cycle.sh ../layout.py "$stage/packages/"
 chmod 755 "$stage" "$stage/packages" "$stage/packages/knshandler" "$stage/packages/cycle.sh"
-chmod 644 "$stage/packages/"*.tar.gz "$stage/packages/layout.py"
+chmod 644 "$stage/packages/"*.plasmoid "$stage/packages/"*.tar.gz "$stage/packages/layout.py"
 bash clean.sh "$stage/packages/cycle.sh"
