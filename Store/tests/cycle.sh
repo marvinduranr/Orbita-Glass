@@ -1,0 +1,56 @@
+#!/bin/bash
+set -eu
+test -f "$HOME/.orbita-disposable" || exit 2
+export KPACKAGE_DEP_RESOLVERS_PATH=$(dirname "$0")
+theme=com.marvinnation.orbitaglass.desktop
+test ! -e "$XDG_DATA_HOME"
+test "$HOME" != "/" && [[ "$HOME" == /tmp/orbita-user.* ]]
+timeout 60 kpackagetool6 -t Plasma/LookAndFeel -i "$KPACKAGE_DEP_RESOLVERS_PATH/TEST-ONLY.tar.gz"
+cat resolved
+test "$(sort -u resolved | wc -l)" = 7
+for path in icons/Orbita-Libre/index.theme plasma/desktoptheme/OrbitaGlassDark/metadata.json kwin/tabbox/orbitaglassdark/metadata.json plasma/plasmoids/com.marvinnation.glassdivider/metadata.json aurorae/themes/OrbitaGlassDark/decoration.svg color-schemes/OrbitaGlassDark.colors wallpapers/OrbitaGlassMarea/contents/images/3840x2160.png; do
+ test -s "$XDG_DATA_HOME/$path" || { echo "Missing $path"; exit 1; }
+done
+set -eu
+export QT_QPA_PLATFORM=wayland WAYLAND_DISPLAY=orbita-test XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 LIBGL_ALWAYS_SOFTWARE=1
+env -u WAYLAND_DISPLAY kwin_wayland --virtual --width 1920 --height 1080 --socket orbita-test >kwin.log 2>&1 &
+kw=$!
+trap 'tail -6 kwin.log; tail -12 shell.log; kill "$pl" "$kw" 2>/dev/null || :' EXIT
+sleep 2
+plasmashell --no-respawn >shell.log 2>&1 & pl=$!
+sleep 5
+qdbus-qt6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript 'print(JSON.stringify(panels().map(function(p){return [p.height,p.widgets().length]})))'
+inspect() {
+ qdbus-qt6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript 'print(JSON.stringify(panels().map(function(p){return [p.id,p.height,p.widgets().length]}))); desktops().forEach(function(d){d.currentConfigGroup=["Wallpaper","org.kde.image","General"];print(d.readConfig("Image"));})'
+}
+plasma-apply-lookandfeel -k -a org.kde.breezedark.desktop
+sleep 2
+python3 "$KPACKAGE_DEP_RESOLVERS_PATH/layout.py" backup previous
+inspect >before
+plasma-apply-lookandfeel -k -a "$theme"
+sleep 3
+inspect >appearance
+cat before appearance
+diff before appearance
+plasma-apply-lookandfeel -k -a "$theme" --resetLayout
+sleep 5
+inspect >layout
+cat layout
+cp .config/kdedefaults/kwinrc orbita-kwinrc
+cp .config/kdedefaults/kdeglobals orbita-kdeglobals
+cat .config/kdedefaults/{package,kdeglobals,kwinrc,plasmarc}
+grep -q ',56,9' layout
+grep -q 'OrbitaGlassMarea' layout
+plasma-apply-lookandfeel -k -a org.kde.breezedark.desktop
+sleep 2
+kpackagetool6 -t Plasma/LookAndFeel -r "$theme"
+test ! -e "$XDG_DATA_HOME/plasma/look-and-feel/$theme"
+test -s "$XDG_DATA_HOME/icons/Orbita-Libre/index.theme"
+kill "$pl"; wait "$pl" || true
+python3 "$KPACKAGE_DEP_RESOLVERS_PATH/layout.py" restore previous --offline
+plasmashell --no-respawn >shell.log 2>&1 & pl=$!
+sleep 5
+inspect >restored; cat restored; diff before restored
+grep -q "LayoutName=orbitaglassdark" orbita-kwinrc
+grep -q "^ColorScheme=OrbitaGlassDark" orbita-kdeglobals
+echo PASS

@@ -15,7 +15,7 @@ unionStyle=orbitaglassdark
 [kdeglobals][General]
 ColorScheme=OrbitaGlassDark
 
-[kwinrc][TabBox]
+[kwinrc][WindowSwitcher]
 LayoutName=orbitaglassdark
 
 [Wallpaper]

@@ -1,0 +1,67 @@
+"""Build KNewStuff components and a Plasma 6 global theme."""
+import argparse, json, shutil, subprocess, sys, tarfile, tempfile
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+root = here.parent
+theme = 'com.marvinnation.orbitaglass.desktop'
+parts = {
+    'plasma-themes': 'OrbitaGlassDark',
+    'colorschemes': 'OrbitaGlassDark.colors',
+    'aurorae': 'KWin/OrbitaGlassDark',
+    'kwinswitcher': 'Switcher/orbitaglassdark',
+    'plasmoids': 'com.marvinnation.glassdivider',
+    'wallpaper': 'Wallpapers/OrbitaGlassMarea',
+}
+def archive(source, output):
+    with tarfile.open(output, 'w:gz') as tar:
+        for item in [source, *sorted(source.rglob('*'))]:
+            if item.is_symlink() or not (item.is_dir() or item.is_file()):
+                raise ValueError(item)
+            if not item.is_relative_to(source.parent) or item.name.startswith('.'):
+                raise ValueError(item)
+            tar.add(item, arcname=item.relative_to(source.parent), recursive=False)
+
+def build(out, mode, catalog):
+    ids = json.loads(catalog.read_text())
+    if set(ids) != {'icons', *parts} or ids['icons'] != 2384935:
+        raise SystemExit('Check product keys and the public Órbita Libre ID.')
+    if mode == 'release':
+        missing = [k for k,v in ids.items() if type(v) is not int or v <= 0]
+        if missing:
+            raise SystemExit('Missing KDE Store IDs: '+', '.join(missing))
+        if len(set(ids.values())) != len(ids):
+            raise SystemExit('Use separate product IDs for each component.')
+    out.mkdir(parents=True, exist_ok=False)
+    with tempfile.TemporaryDirectory() as temp:
+        tmp = Path(temp)
+        # Generate the color scheme independently of the optional Union engine.
+        subprocess.run([sys.executable,root/'ApplicationStyle/build.py','--colors-only',tmp],check=True)
+        for provider, path in parts.items():
+            src = tmp/'color-schemes'/path if provider == 'colorschemes' else root/path
+            archive(src,out/(provider+'.tar.gz'))
+        if mode == 'components':
+            return
+        if mode == 'test':
+            ids.update({name:900000000+i for i,name in enumerate(parts)})
+        staged = tmp/theme
+        shutil.copytree(root/'Global'/theme,staged)
+        meta = staged/'metadata.json'
+        data = json.loads(meta.read_text())
+        data['X-KPackage-Dependencies'] = [f'kns://{k}.knsrc/api.kde-look.org/{v}' for k,v in ids.items()]
+        data['KPlugin']['Version'] = '1.0.0'
+        meta.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+        defaults = staged/'contents/defaults'
+        text = defaults.read_text()
+        old = 'widgetStyle=Union\nunionStyle=orbitaglassdark'
+        if old not in text:
+            raise ValueError('Unexpected global defaults')
+        defaults.write_text(text.replace(old,'widgetStyle=Breeze'))
+        archive(staged,out/('TEST-ONLY.tar.gz' if mode=='test' else 'Orbita-Glass-Dark-1.0.0.tar.gz'))
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('mode',choices=['components','test','release'])
+    parser.add_argument('output',type=Path)
+    args=parser.parse_args()
+    build(args.output,args.mode,here/'products.json')

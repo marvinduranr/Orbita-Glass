@@ -1,17 +1,20 @@
 from pathlib import Path
-import shutil,json,re
+import shutil,json,re,sys
 base=Path(__file__).resolve().parent
 out=base/'stage'
-style=out/'union/styles/orbitaglassdark'
-shutil.copytree('/usr/share/union/styles/breeze',style,dirs_exist_ok=True)
-meta=style/'metadata.json'
-data=json.loads(meta.read_text())
-data.update(name='Órbita Glass Dark',description='Midnight blue controls with lavender selections and mint progress bars. Based on KDE Breeze for Union.',version='0.1',url='https://github.com/marvinduranr/Orbita-Glass',authors=['MarvinNation',*data['authors']])
-meta.write_text(json.dumps(data,indent=4,ensure_ascii=False))
-css=style/'contents/css'
-shutil.copy2(base/'glass.css',css)
-with (css/'style.css').open('a') as f:f.write('\n@import "glass.css";\n')
-shutil.copy2('/usr/share/licenses/plasma-union/BSD-2-Clause.txt',style)
+if len(sys.argv)==3 and sys.argv[1]=='--colors-only':
+ out=Path(sys.argv[2])
+else:
+ style=out/'union/styles/orbitaglassdark'
+ shutil.copytree('/usr/share/union/styles/breeze',style,dirs_exist_ok=True)
+ meta=style/'metadata.json'
+ data=json.loads(meta.read_text())
+ data.update(name='Órbita Glass Dark',description='Midnight blue controls with lavender selections and mint progress bars. Based on KDE Breeze for Union.',version='0.1',url='https://github.com/marvinduranr/Orbita-Glass',authors=['MarvinNation',*data['authors']])
+ meta.write_text(json.dumps(data,indent=4,ensure_ascii=False))
+ css=style/'contents/css'
+ shutil.copy2(base/'glass.css',css)
+ with (css/'style.css').open('a') as f:f.write('\n@import "glass.css";\n')
+ shutil.copy2('/usr/share/licenses/plasma-union/BSD-2-Clause.txt',style)
 s=Path('/usr/share/color-schemes/BreezeDark.colors').read_text()
 s=re.sub(r'^Name\[.*$\n','',s,flags=re.M).replace('Name=Breeze Dark','Name=Órbita Glass Dark')
 s=s.replace('ColorScheme=BreezeDark','ColorScheme=OrbitaGlassDark').replace('29,31,34','32,38,62')

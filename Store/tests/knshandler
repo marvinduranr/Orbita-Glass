@@ -1,0 +1,22 @@
+#!/bin/bash
+set -eu
+name=${1#kns://}
+name=${name%%.knsrc/*}
+echo "$1" >> "$HOME/resolved"
+if [[ $name == icons ]]; then
+    exec timeout 40 /usr/libexec/kf6/kpackagehandlers/knshandler "$1"
+fi
+[[ $1 == "kns://$name.knsrc/api.kde-look.org/90000000"[0-5] ]]
+file="$KPACKAGE_DEP_RESOLVERS_PATH/$name.tar.gz"
+case "$name" in
+ plasma-themes) type=Plasma/Theme;;
+ kwinswitcher) type=KWin/WindowSwitcher;;
+ plasmoids) type=Plasma/Applet;;
+ aurorae|colorschemes|wallpaper)
+  target=$(sed -n 's/^TargetDir=//p' "/usr/share/knsrcfiles/$name.knsrc")
+  [[ -n $target ]]
+  mkdir -p "$XDG_DATA_HOME/$target"
+  exec tar -xzf "$file" -C "$XDG_DATA_HOME/$target";;
+ *) exit 3;;
+esac
+kpackagetool6 -t "$type" -i "$file"

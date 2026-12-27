@@ -4,6 +4,8 @@ A Plasma 6 desktop theme by MarvinNation, tested on Bazzite with Plasma 6.8. It 
 
 ## Install
 
+For KDE Store packaging, installation, and removal, see the [Store guide](Store/README.md). The following steps are for the full local edition.
+
 1. Install [Órbita Libre](https://www.opendesktop.org/p/2384935/) using the public theme ID `Orbita-Libre`.
 2. Check that KDE Union, the Breeze Union style, Breeze Dark colors, Aurorae, Python 3 and kwriteconfig6 are available.
 3. Run `./install.sh` from this repository.
