@@ -6,16 +6,16 @@ theme=com.marvinnation.orbitaglass.desktop
 test ! -e "$XDG_DATA_HOME"
 test "$HOME" != "/" && [[ "$HOME" == /tmp/orbita-user.* ]]
 if [[ ${1:-} == --live ]]; then
-    (cd "$packages" && sha256sum -c Orbita-Glass-Dark-1.0.1.tar.gz.sha256)
+    (cd "$packages" && sha256sum -c Orbita-Glass-Dark-1.0.2.tar.gz.sha256)
     test ! -e "$XDG_DATA_HOME/plasma/plasmoids/com.marvinnation.glassdivider"
-    timeout 240 kpackagetool6 -t Plasma/LookAndFeel -i "$packages/Orbita-Glass-Dark-1.0.1.tar.gz"
+    timeout 240 kpackagetool6 -t Plasma/LookAndFeel -i "$packages/Orbita-Glass-Dark-1.0.2.tar.gz"
 else
     export KPACKAGE_DEP_RESOLVERS_PATH="$packages"
     timeout 60 kpackagetool6 -t Plasma/LookAndFeel -i "$packages/TEST-ONLY.tar.gz"
     cat resolved
     test "$(sort -u resolved | wc -l)" = 6
 fi
-for notice in contents/previews/fullscreenpreview.jpg INSTALL.md CREDITS.md LICENSES/{MIT.txt,CC-BY-4.0.txt,GPL-3.0-only.txt,Aurora-CREDITS.md}; do
+for notice in contents/previews/splash.png contents/splash/Splash.qml contents/previews/fullscreenpreview.jpg INSTALL.md CREDITS.md LICENSES/{MIT.txt,CC-BY-4.0.txt,GPL-3.0-only.txt,Aurora-CREDITS.md}; do
  test -s "$XDG_DATA_HOME/plasma/look-and-feel/$theme/$notice"
 done
 for path in icons/Orbita-Libre/index.theme plasma/desktoptheme/OrbitaGlassDark/metadata.json kwin/tabbox/orbitaglassdark/metadata.json aurorae/themes/OrbitaGlassDark/decoration.svg color-schemes/OrbitaGlassDark.colors wallpapers/OrbitaGlassMarea/contents/images/3840x2160.png; do

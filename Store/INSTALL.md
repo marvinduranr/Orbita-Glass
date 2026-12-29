@@ -1,4 +1,4 @@
-# Installing and removing Órbita Glass Dark 1.0.1
+# Installing and removing Órbita Glass Dark 1.0.2
 
 This release targets KDE Plasma 6 on Linux. Testing uses Bazzite with Plasma 6.8. You need Breeze, Aurorae, KPackage 6 and network access to KDE Store. Keep KWin Blur enabled for translucent panels. The global archive requests six required downloads listed in CREDITS.md. The optional Union style and Apps preview are separate.
 
@@ -24,7 +24,7 @@ This saves the Plasma desktop and panel configuration and the previous theme ID.
 
 Open a terminal in the download folder with both the archive and its matching checksum. Run as your desktop user without sudo. Use the named release asset, not GitHub's source archive.
 
-    sha256sum -c Orbita-Glass-Dark-1.0.1.tar.gz.sha256 && kpackagetool6 -t Plasma/LookAndFeel -i ./Orbita-Glass-Dark-1.0.1.tar.gz
+    sha256sum -c Orbita-Glass-Dark-1.0.2.tar.gz.sha256 && kpackagetool6 -t Plasma/LookAndFeel -i ./Orbita-Glass-Dark-1.0.2.tar.gz
 
 If a previous build already uses the same ID, switch away and remove it using its original installation method first. If KDE reports a missing dependency, stop before applying. Check the corresponding component in Plasma's Get New dialog. A browser download alone does not confirm that KDE can install the package. Some components may remain installed after an interrupted attempt.
 

@@ -2,12 +2,12 @@
 
 The Store edition uses Breeze widgets with the Órbita color scheme. The included Aurora splash, Plasma style, Aurorae decoration, task switcher, Órbita Libre icons, Glass Divider and Marea desktop do not require Union or a background service. Union controls, the other three wallpapers, application blur and session customizations are separate from this edition.
 
-## Release 1.0.1
+## Release 1.0.2
 
 See the [user guide](INSTALL.md) and [component license map](CREDITS.md). Run these commands from a clean checkout on Bazzite with Python 3 and the Breeze Dark color scheme. Use a new output directory.
 
-    python3 Store/build.py release /tmp/orbita-101
-    (cd /tmp/orbita-101 && sha256sum -c *.sha256)
+    python3 Store/build.py release /tmp/orbita-102
+    (cd /tmp/orbita-102 && sha256sum -c *.sha256)
 
 The global archive contains its own installation guide, credits, Aurora notices and license texts. The six component archives alongside it are separate uploads. KDE fetches the six required dependencies by ID from products.json. The Union Application Style and Apps preview stay optional.
 

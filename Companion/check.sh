@@ -8,7 +8,7 @@ cd "$XDG_DATA_HOME"
 mkdir icons
 cp -r "$pkg/Orbita-Libre" icons/
 unpack(){ mkdir -p "$1"; tar xf "$pkg/$2.tar.gz" -C "$1"; }
-unpack plasma/look-and-feel Orbita-Glass-Dark-1.0.1
+unpack plasma/look-and-feel Orbita-Glass-Dark-1.0.2
 unpack color-schemes colorschemes
 unpack aurorae/themes aurorae
 unpack kwin/tabbox kwinswitcher
