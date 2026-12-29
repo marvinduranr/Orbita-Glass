@@ -5,7 +5,7 @@ out=$(realpath -m "${1:?Specify an output directory}")
 mkdir -p "$out"
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
-name=Orbita-Glass-Apps-0.1.0
+name=Orbita-Glass-Apps-0.1.1
 pkg=$temp/$name
 mkdir -p "$pkg"
 cp Companion/{setup.py,README.md} Global/launch Live/{build.sh,live.cpp} Dolphin/glass.qss ApplicationStyle/glass.css Store/branding/{MIT,CC-BY-4.0}.txt "$pkg/"

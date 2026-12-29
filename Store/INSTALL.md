@@ -34,7 +34,7 @@ After successful installation, open System Settings → Colors & Themes → Glob
 
 For rounded controls, download [orbitaglassdark.unionstyle](https://www.opendesktop.org/p/2385478/) and use Application Style → Install From File. Keep the file intact, select Órbita Glass Dark and click Apply.
 
-For glass in native Dolphin and System Settings, follow the [Apps preview guide](https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.0). It includes its own Union style and requires the base theme. It is intended for Bazzite 45 x86-64 with KDE Union. The development Live installer is a separate workflow.
+For glass in native Dolphin and System Settings, follow the [Apps preview guide](https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.1). It includes its own Union style and requires the base theme. It is intended for Bazzite 45 x86-64 with KDE Union. The development Live installer is a separate workflow.
 
 ## Remove and restore
 

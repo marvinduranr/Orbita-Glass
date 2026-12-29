@@ -1,16 +1,16 @@
-# Órbita Glass Dark — Apps 0.1.0
+# Órbita Glass Dark — Apps 0.1.1
 
 Preview for Bazzite 45 x86-64 with Plasma 6.8, Qt 6.12, KDE Union, the Breeze Union resources, Python 3 and native Dolphin and System Settings. Keep the KWin Blur effect enabled. This is a desktop integration for those two applications. It does not add blur to Flatpaks, other applications or launches made directly from the terminal.
 
 ## Download and install
 
-1. Install the **Órbita Glass Dark Global Theme** for your user first. The installer requires its Store edition with Breeze controls. Installing just the Plasma Style is insufficient. If the global listing is not yet available, wait for it before installing this preview.
-2. Download [Orbita-Glass-Apps-0.1.0.tar.gz](https://github.com/marvinduranr/Orbita-Glass/releases/download/apps-v0.1.0/Orbita-Glass-Apps-0.1.0.tar.gz) and the matching [.sha256](https://github.com/marvinduranr/Orbita-Glass/releases/download/apps-v0.1.0/Orbita-Glass-Apps-0.1.0.tar.gz.sha256) from [GitHub Releases](https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.0). Choose the named asset. GitHub's source archives omit the compiled library.
+1. Install the [Órbita Glass Dark Global Theme](https://store.kde.org/p/2385536/) for your user first. The installer requires its Store edition with Breeze controls. Installing just the Plasma Style is insufficient.
+2. Download [Orbita-Glass-Apps-0.1.1.tar.gz](https://github.com/marvinduranr/Orbita-Glass/releases/download/apps-v0.1.1/Orbita-Glass-Apps-0.1.1.tar.gz) and the matching [.sha256](https://github.com/marvinduranr/Orbita-Glass/releases/download/apps-v0.1.1/Orbita-Glass-Apps-0.1.1.tar.gz.sha256) from [GitHub Releases](https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.1). Choose the named asset. GitHub's source archives omit the compiled library.
 3. In Dolphin, open the download folder and press F4. Verify the archive and extract it.
 
 ```sh
-sha256sum -c Orbita-Glass-Apps-0.1.0.tar.gz.sha256 && tar -xzf Orbita-Glass-Apps-0.1.0.tar.gz
-cd Orbita-Glass-Apps-0.1.0
+sha256sum -c Orbita-Glass-Apps-0.1.1.tar.gz.sha256 && tar -xzf Orbita-Glass-Apps-0.1.1.tar.gz
+cd Orbita-Glass-Apps-0.1.1
 python3 setup.py check
 ```
 

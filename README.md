@@ -20,7 +20,7 @@ Select **Appearance settings** alone to keep your panel layout. Selecting **Desk
 
 - **Store edition** uses Breeze application controls. KWin handles panel and menu blur. The global archive includes the Aurora splash and requests six required dependencies listed in [Credits](Store/CREDITS.md).
 - **Rounded controls without a terminal** — Get the [standalone Application Style on OpenDesktop](https://www.opendesktop.org/p/2385478/) or [download the Union file](https://github.com/marvinduranr/Orbita-Glass/releases/download/union-v0.1.0/orbitaglassdark.unionstyle). Follow the [Install From File instructions](ApplicationStyle/README.md). Requires KDE Union.
-- **Glass inside Dolphin and System Settings** requires the [Apps preview](https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.0) for native applications on Bazzite 45 x86-64 with Plasma 6.8 and KDE Union. It includes its own controls. Install the Store edition first, then follow the [Apps guide](Companion/README.md). Do not combine it with the development Live installer.
+- **Glass inside Dolphin and System Settings** requires the [Apps preview](https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.1) for native applications on Bazzite 45 x86-64 with Plasma 6.8 and KDE Union. It includes its own controls. Install the Store edition first, then follow the [Apps guide](Companion/README.md). Do not combine it with the development Live installer.
 
 ## Local development install
 

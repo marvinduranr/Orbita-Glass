@@ -24,4 +24,4 @@ The package includes notices in `LICENSES/`. In the source repository these file
 
 Breeze Dark credits Andrew Lake, Marco Martin, Nate Graham, Noah Davis, Neal Gompa, David Redondo and Thomas Duckworth. The color scheme retains their notices.
 
-The optional [Application Style](https://www.opendesktop.org/p/2385478/) is based on Breeze for KDE Union by Arjen Hiemstra and Akseli Lahtinen. It retains the BSD-2-Clause notice. The [Apps preview](https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.0) has its own installation guide and licensing notices.
+The optional [Application Style](https://www.opendesktop.org/p/2385478/) is based on Breeze for KDE Union by Arjen Hiemstra and Akseli Lahtinen. It retains the BSD-2-Clause notice. The [Apps preview](https://github.com/marvinduranr/Orbita-Glass/releases/tag/apps-v0.1.1) has its own installation guide and licensing notices.

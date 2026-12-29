@@ -8,18 +8,18 @@ cd "$XDG_DATA_HOME"
 mkdir icons
 cp -r "$pkg/Orbita-Libre" icons/
 unpack(){ mkdir -p "$1"; tar xf "$pkg/$2.tar.gz" -C "$1"; }
-unpack plasma/look-and-feel Orbita-Glass-Dark-1.0.0
+unpack plasma/look-and-feel Orbita-Glass-Dark-1.0.1
 unpack color-schemes colorschemes
 unpack aurorae/themes aurorae
 unpack kwin/tabbox kwinswitcher
 unpack plasma/desktoptheme plasma-themes
-unpack plasma/plasmoids plasmoids
 unpack wallpapers wallpaper
 cd "$HOME"
 tar xf "$pkg/apps.tar.gz"
 setup(){ python3 Orbita-Glass-Apps-*/setup.py "$@"; }
 setup check
 setup install
+cmp Orbita-Glass-Apps-*/glass.qss "$XDG_DATA_HOME/orbita-glass-apps/dolphin/glass.qss"
 if setup install; then exit 1; fi
 export QT_QPA_PLATFORM=wayland WAYLAND_DISPLAY=orbita-test XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 LIBGL_ALWAYS_SOFTWARE=1
 unset QT_QUICK_BACKEND
